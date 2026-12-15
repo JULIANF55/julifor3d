@@ -1591,9 +1591,10 @@ textarea.form-control {
 
 .modal-dialog {
   width: 100%;
-  max-width: 900px;
-  max-height: 92vh;
+  max-width: 920px;
+  max-height: 92dvh;
   overflow-y: auto;
+  overflow-x: hidden;
   background: #050b18;
   border: 1.5px solid var(--neon-blue);
   border-radius: var(--radius-lg);
@@ -1601,6 +1602,7 @@ textarea.form-control {
   position: relative;
   transform: scale(0.95) translateY(10px);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-backdrop.open .modal-dialog {
@@ -1609,14 +1611,14 @@ textarea.form-control {
 
 .modal-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 15;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.82);
-  border: 1px solid rgba(0, 102, 255, 0.65);
+  background: rgba(0, 0, 0, 0.84);
+  border: 1px solid rgba(0, 102, 255, 0.7);
   color: var(--text-white);
   display: grid;
   place-items: center;
@@ -1630,10 +1632,13 @@ textarea.form-control {
 
 .product-modal-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  width: 100%;
 }
 
 .product-modal-media {
+  min-width: 0;
+  max-width: 100%;
   background: #02050e;
   display: flex;
   flex-direction: column;
@@ -1663,10 +1668,10 @@ textarea.form-control {
   top: 50%;
   transform: translateY(-50%);
   z-index: 4;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.76);
   border: 1px solid rgba(0, 102, 255, 0.65);
   color: var(--text-white);
   display: grid;
@@ -1679,8 +1684,8 @@ textarea.form-control {
   transform: translateY(-50%) scale(1.06);
 }
 
-.gallery-nav.prev { left: 12px; }
-.gallery-nav.next { right: 12px; }
+.gallery-nav.prev { left: 10px; }
+.gallery-nav.next { right: 10px; }
 
 .gallery-nav.hidden,
 .gallery-counter.hidden,
@@ -1690,14 +1695,14 @@ textarea.form-control {
 
 .gallery-counter {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  bottom: 10px;
+  right: 10px;
   z-index: 4;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.76);
+  background: rgba(0, 0, 0, 0.78);
   border: 1px solid rgba(0, 102, 255, 0.55);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: #dcebff;
 }
@@ -1705,15 +1710,18 @@ textarea.form-control {
 .modal-thumbs {
   display: flex;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 10px 12px;
+  width: 100%;
+  max-width: 100%;
   background: #030816;
   border-top: 1px solid rgba(0, 102, 255, 0.22);
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .modal-thumb-btn {
-  width: 68px;
-  height: 52px;
+  width: 64px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 8px;
   overflow: hidden;
@@ -1741,10 +1749,214 @@ textarea.form-control {
 }
 
 .product-modal-info {
-  padding: 30px 28px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 26px 24px;
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ---- Selector de color y tamaño dentro del modal y formulario ---- */
+.modal-customize-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(0, 102, 255, 0.07);
+  border: 1px solid rgba(0, 102, 255, 0.32);
+}
+
+.customize-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #e2eeff;
+  letter-spacing: 0.02em;
+}
+
+.customize-heading small {
+  font-weight: 500;
+  color: var(--neon-cyan);
+  font-size: 0.74rem;
+}
+
+.color-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(2, 6, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d6e4ff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.color-chip:hover {
+  border-color: var(--neon-cyan);
+  color: var(--text-white);
+}
+
+.color-chip.selected {
+  background: rgba(0, 102, 255, 0.24);
+  border-color: var(--neon-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.45);
+}
+
+.chip-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.chip-dot.silk {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size-pill {
+  flex: 1 1 130px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(2, 6, 18, 0.9);
+  border: 1px solid rgba(0, 102, 255, 0.32);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.18s ease;
+}
+
+.size-pill:hover {
+  border-color: var(--neon-cyan);
+  color: var(--text-white);
+}
+
+.size-pill.active {
+  background: rgba(0, 102, 255, 0.24);
+  border-color: var(--neon-cyan);
+  color: var(--text-white);
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.4);
+}
+
+.size-disclaimer {
+  font-size: 0.76rem;
+  color: #a9c4eb;
+  line-height: 1.4;
+}
+
+/* ---- SECCIÓN COLORES Y MATERIALES DISPONIBLES ---- */
+.custom-size-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 26px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.16), rgba(4, 10, 26, 0.92));
+  border: 1px solid rgba(0, 102, 255, 0.55);
+  box-shadow: 0 0 24px rgba(0, 102, 255, 0.18);
+}
+
+.custom-size-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 720px;
+}
+
+.custom-size-banner-text strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--text-white);
+}
+
+.custom-size-banner-text p {
+  font-size: 0.9rem;
+  color: #cfe0ff;
+}
+
+.colors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.color-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(160deg, rgba(10, 21, 48, 0.8), rgba(4, 9, 20, 0.95));
+  border: 1px solid rgba(0, 102, 255, 0.3);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.color-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 102, 255, 0.28);
+}
+
+.color-swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.35), 0 0 14px rgba(0, 0, 0, 0.45);
+}
+
+.color-swatch.silk {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, transparent 45%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+.color-card-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.color-card-name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.25;
+}
+
+.color-card-material {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--neon-cyan);
 }
 
 .modal-cat {
@@ -1885,15 +2097,19 @@ textarea.form-control {
   .services-grid,
   .catalog-grid,
   .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .idea-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .rules-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1965,8 +2181,18 @@ textarea.form-control {
     max-width: 320px;
   }
 
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    max-height: 92dvh;
+    border-radius: 18px;
+  }
+
   .product-modal-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .product-modal-media {
@@ -1975,18 +2201,45 @@ textarea.form-control {
   }
 
   .modal-gallery-stage {
-    max-height: 280px;
+    aspect-ratio: 4 / 3;
+    max-height: 240px;
+  }
+
+  .modal-thumb-btn {
+    width: 56px;
+    height: 44px;
   }
 
   .product-modal-info {
-    padding: 22px 20px;
+    padding: 18px 16px 20px;
     gap: 12px;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-price {
+    font-size: 1.38rem;
+  }
+
+  .modal-desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .colors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 14px;
+  }
+
   .section {
-    padding: 64px 0;
+    padding: 56px 0;
   }
 
   .trust-grid,
@@ -1994,7 +2247,30 @@ textarea.form-control {
   .catalog-grid,
   .steps-grid,
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .color-card {
+    padding: 10px 11px;
+    gap: 10px;
+  }
+
+  .color-swatch {
+    width: 34px;
+    height: 34px;
+  }
+
+  .color-card-name {
+    font-size: 0.82rem;
+  }
+
+  .color-card-material {
+    font-size: 0.7rem;
   }
 
   .hero-cta {

@@ -1,21 +1,34 @@
 /**
- * JuliFor3D - Capa de datos unificada (Catálogo real local + Supabase en vivo)
+ * JuliFor3D - Capa de datos unificada (Catálogo real optimizado + Supabase Auth/DB/Storage)
  * -------------------------------------------------------------------------
- * Si `SUPABASE_URL` y `SUPABASE_ANON_KEY` están configurados en `config.js`,
- * las operaciones se sincronizan en vivo con Supabase (Database, Storage y Auth).
- * Mientras no se conecte Supabase, el catálogo oficial real de JuliFor3D
- * funciona al 100% desde los archivos del proyecto con gestión local.
+ * - Sitio público (julifor3d.web.app): catálogo real con imágenes optimizadas.
+ * - Panel privado (julifor3d-panel.web.app): acceso exclusivo con Supabase Auth.
  */
 
 (function () {
   const cfg = window.JULIFOR_CONFIG || {};
 
   const STORAGE_KEYS = {
-    CATEGORIES: "julifor3d_catalog_categories_v2",
-    PRODUCTS: "julifor3d_catalog_products_v2",
-    IDEAS: "julifor3d_catalog_ideas_v2",
-    LOCAL_ADMIN: "julifor3d_local_admin_session_v2"
+    CATEGORIES: "julifor3d_catalog_categories_v3",
+    PRODUCTS: "julifor3d_catalog_products_v3",
+    IDEAS: "julifor3d_catalog_ideas_v3"
   };
+
+  // Paleta oficial de 12 filamentos disponibles en JuliFor3D
+  const AVAILABLE_COLORS = [
+    { id: "verde-brillante", name: "Verde brillante", material: "PLA (Rapid PLA+)", hex: "#0ED45E", rgb: "14, 212, 94" },
+    { id: "dorado", name: "Dorado", material: "PLA Silk", hex: "#EAB300", rgb: "234, 179, 0", silk: true },
+    { id: "amarillo-brillante", name: "Amarillo brillante", material: "PLA (Rapid PLA+)", hex: "#F7E000", rgb: "247, 224, 0" },
+    { id: "plateado", name: "Plateado", material: "PLA Silk", hex: "#BCC4C8", rgb: "188, 196, 200", silk: true },
+    { id: "rojo-coral", name: "Rojo coral", material: "PLA (Rapid PLA+)", hex: "#F04C42", rgb: "240, 76, 66" },
+    { id: "azul-cobalto", name: "Azul cobalto", material: "PETG", hex: "#0A52E2", rgb: "10, 82, 226" },
+    { id: "cafe-calido", name: "Café cálido", material: "PLA", hex: "#945D41", rgb: "148, 93, 65" },
+    { id: "negro", name: "Negro", material: "PLA", hex: "#1B1B1D", rgb: "27, 27, 29" },
+    { id: "beige-crema", name: "Beige / Crema", material: "PLA", hex: "#E2D6BA", rgb: "226, 214, 186" },
+    { id: "rosado-pastel", name: "Rosado pastel", material: "PLA", hex: "#F49AB1", rgb: "244, 154, 177" },
+    { id: "morado", name: "Morado", material: "PLA", hex: "#6A48C5", rgb: "106, 72, 197" },
+    { id: "blanco", name: "Blanco", material: "PLA", hex: "#FFFFFF", rgb: "255, 255, 255" }
+  ];
 
   const DEFAULT_CATEGORIES = [
     { id: "cat-figuras", name: "Figuras", slug: "figuras", created_at: "2026-03-01T12:00:00Z" },
@@ -35,13 +48,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Destacado",
-      image_url: "productos/Pokeball/Portada.jpeg",
+      image_url: "assets/opt/productos/pokeball/thumb.jpg",
       gallery: [
-        "productos/Pokeball/Portada.jpeg",
-        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4.jpeg",
-        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4 (1).jpeg",
-        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4 (2).jpeg",
-        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4 (3).jpeg"
+        "assets/opt/productos/pokeball/1.jpg",
+        "assets/opt/productos/pokeball/2.jpg",
+        "assets/opt/productos/pokeball/3.jpg",
+        "assets/opt/productos/pokeball/4.jpg",
+        "assets/opt/productos/pokeball/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -57,13 +70,13 @@
       category_id: "cat-clickers",
       category_name: "Clickers",
       badge: "Click táctil",
-      image_url: "productos/Grogu clicker/portada.jpeg",
+      image_url: "assets/opt/productos/grogu-clicker/thumb.jpg",
       gallery: [
-        "productos/Grogu clicker/portada.jpeg",
-        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (1).jpeg",
-        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (2).jpeg",
-        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (3).jpeg",
-        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (4).jpeg"
+        "assets/opt/productos/grogu-clicker/1.jpg",
+        "assets/opt/productos/grogu-clicker/2.jpg",
+        "assets/opt/productos/grogu-clicker/3.jpg",
+        "assets/opt/productos/grogu-clicker/4.jpg",
+        "assets/opt/productos/grogu-clicker/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -79,13 +92,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Articulado",
-      image_url: "productos/Dragon articulado/portada.jpeg",
+      image_url: "assets/opt/productos/dragon-articulado/thumb.jpg",
       gallery: [
-        "productos/Dragon articulado/portada.jpeg",
-        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (1).jpeg",
-        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (2).jpeg",
-        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (3).jpeg",
-        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (4).jpeg"
+        "assets/opt/productos/dragon-articulado/1.jpg",
+        "assets/opt/productos/dragon-articulado/2.jpg",
+        "assets/opt/productos/dragon-articulado/3.jpg",
+        "assets/opt/productos/dragon-articulado/4.jpg",
+        "assets/opt/productos/dragon-articulado/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -101,13 +114,13 @@
       category_id: "cat-decoracion",
       category_name: "Decoración",
       badge: "Anime",
-      image_url: "productos/Luffy pared/portada.jpeg",
+      image_url: "assets/opt/productos/luffy-pared/thumb.jpg",
       gallery: [
-        "productos/Luffy pared/portada.jpeg",
-        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (1).jpeg",
-        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (2).jpeg",
-        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (3).jpeg",
-        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (4).jpeg"
+        "assets/opt/productos/luffy-pared/1.jpg",
+        "assets/opt/productos/luffy-pared/2.jpg",
+        "assets/opt/productos/luffy-pared/3.jpg",
+        "assets/opt/productos/luffy-pared/4.jpg",
+        "assets/opt/productos/luffy-pared/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -123,13 +136,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Efecto tejido",
-      image_url: "productos/Oso polar/portada.jpeg",
+      image_url: "assets/opt/productos/oso-polar/thumb.jpg",
       gallery: [
-        "productos/Oso polar/portada.jpeg",
-        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (1).jpeg",
-        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (2).jpeg",
-        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (3).jpeg",
-        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (4).jpeg"
+        "assets/opt/productos/oso-polar/1.jpg",
+        "assets/opt/productos/oso-polar/2.jpg",
+        "assets/opt/productos/oso-polar/3.jpg",
+        "assets/opt/productos/oso-polar/4.jpg",
+        "assets/opt/productos/oso-polar/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -145,13 +158,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Multicolor",
-      image_url: "productos/Ajolote/portada.jpeg",
+      image_url: "assets/opt/productos/ajolote/thumb.jpg",
       gallery: [
-        "productos/Ajolote/portada.jpeg",
-        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (1).jpeg",
-        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (2).jpeg",
-        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (3).jpeg",
-        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (4).jpeg"
+        "assets/opt/productos/ajolote/1.jpg",
+        "assets/opt/productos/ajolote/2.jpg",
+        "assets/opt/productos/ajolote/3.jpg",
+        "assets/opt/productos/ajolote/4.jpg",
+        "assets/opt/productos/ajolote/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -167,13 +180,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Efecto tejido",
-      image_url: "productos/Conejo/portada.jpeg",
+      image_url: "assets/opt/productos/conejo/thumb.jpg",
       gallery: [
-        "productos/Conejo/portada.jpeg",
-        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (1).jpeg",
-        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (2).jpeg",
-        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (3).jpeg",
-        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (4).jpeg"
+        "assets/opt/productos/conejo/1.jpg",
+        "assets/opt/productos/conejo/2.jpg",
+        "assets/opt/productos/conejo/3.jpg",
+        "assets/opt/productos/conejo/4.jpg",
+        "assets/opt/productos/conejo/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -189,13 +202,13 @@
       category_id: "cat-clickers",
       category_name: "Clickers",
       badge: "Llavero clicker",
-      image_url: "productos/Hongo clicker/portada.jpeg",
+      image_url: "assets/opt/productos/hongo-clicker/thumb.jpg",
       gallery: [
-        "productos/Hongo clicker/portada.jpeg",
-        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (1).jpeg",
-        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (2).jpeg",
-        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (3).jpeg",
-        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (4).jpeg"
+        "assets/opt/productos/hongo-clicker/1.jpg",
+        "assets/opt/productos/hongo-clicker/2.jpg",
+        "assets/opt/productos/hongo-clicker/3.jpg",
+        "assets/opt/productos/hongo-clicker/4.jpg",
+        "assets/opt/productos/hongo-clicker/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -211,12 +224,12 @@
       category_id: "cat-accesorios",
       category_name: "Accesorios",
       badge: "Setup gamer",
-      image_url: "productos/Tecla Gengar/portada.jpeg",
+      image_url: "assets/opt/productos/tecla-gengar/thumb.jpg",
       gallery: [
-        "productos/Tecla Gengar/portada.jpeg",
-        "productos/Tecla Gengar/Gemini_Generated_Image_xhuc40xhuc40xhuc.jpeg",
-        "productos/Tecla Gengar/Gemini_Generated_Image_xhuc40xhuc40xhuc (1).jpeg",
-        "productos/Tecla Gengar/Gemini_Generated_Image_xhuc40xhuc40xhuc (2).jpeg"
+        "assets/opt/productos/tecla-gengar/1.jpg",
+        "assets/opt/productos/tecla-gengar/2.jpg",
+        "assets/opt/productos/tecla-gengar/3.jpg",
+        "assets/opt/productos/tecla-gengar/4.jpg"
       ],
       image_path: null,
       active: true,
@@ -232,13 +245,13 @@
       category_id: "cat-clickers",
       category_name: "Clickers",
       badge: "Click táctil",
-      image_url: "productos/Captus clicker/portada.jpeg",
+      image_url: "assets/opt/productos/cactus-clicker/thumb.jpg",
       gallery: [
-        "productos/Captus clicker/portada.jpeg",
-        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (1).jpeg",
-        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (2).jpeg",
-        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (3).jpeg",
-        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (4).jpeg"
+        "assets/opt/productos/cactus-clicker/1.jpg",
+        "assets/opt/productos/cactus-clicker/2.jpg",
+        "assets/opt/productos/cactus-clicker/3.jpg",
+        "assets/opt/productos/cactus-clicker/4.jpg",
+        "assets/opt/productos/cactus-clicker/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -254,13 +267,13 @@
       category_id: "cat-llaveros",
       category_name: "Llaveros",
       badge: "Regalo",
-      image_url: "productos/Llavero i love you/portada.jpeg",
+      image_url: "assets/opt/productos/llavero-i-love-you/thumb.jpg",
       gallery: [
-        "productos/Llavero i love you/portada.jpeg",
-        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (1).jpeg",
-        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (2).jpeg",
-        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (3).jpeg",
-        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (4).jpeg"
+        "assets/opt/productos/llavero-i-love-you/1.jpg",
+        "assets/opt/productos/llavero-i-love-you/2.jpg",
+        "assets/opt/productos/llavero-i-love-you/3.jpg",
+        "assets/opt/productos/llavero-i-love-you/4.jpg",
+        "assets/opt/productos/llavero-i-love-you/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -276,12 +289,12 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Multicolor",
-      image_url: "productos/Eevee/portada.jpeg",
+      image_url: "assets/opt/productos/eevee/thumb.jpg",
       gallery: [
-        "productos/Eevee/portada.jpeg",
-        "productos/Eevee/Gemini_Generated_Image_26ew9p26ew9p26ew (1).jpeg",
-        "productos/Eevee/Gemini_Generated_Image_26ew9p26ew9p26ew (2).jpeg",
-        "productos/Eevee/Gemini_Generated_Image_26ew9p26ew9p26ew (3).jpeg"
+        "assets/opt/productos/eevee/1.jpg",
+        "assets/opt/productos/eevee/2.jpg",
+        "assets/opt/productos/eevee/3.jpg",
+        "assets/opt/productos/eevee/4.jpg"
       ],
       image_path: null,
       active: true,
@@ -297,13 +310,13 @@
       category_id: "cat-llaveros",
       category_name: "Llaveros",
       badge: "Efecto tejido",
-      image_url: "productos/Cerdito/portada.jpeg",
+      image_url: "assets/opt/productos/cerdito/thumb.jpg",
       gallery: [
-        "productos/Cerdito/portada.jpeg",
-        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (1).jpeg",
-        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (2).jpeg",
-        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (3).jpeg",
-        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (4).jpeg"
+        "assets/opt/productos/cerdito/1.jpg",
+        "assets/opt/productos/cerdito/2.jpg",
+        "assets/opt/productos/cerdito/3.jpg",
+        "assets/opt/productos/cerdito/4.jpg",
+        "assets/opt/productos/cerdito/5.jpg"
       ],
       image_path: null,
       active: true,
@@ -311,8 +324,6 @@
       created_at: "2026-03-10T14:00:00Z"
     }
   ];
-
-  const DEFAULT_IDEAS = [];
 
   // Determinar si Supabase está configurado
   const isLiveMode = Boolean(
@@ -332,7 +343,6 @@
     );
   }
 
-  // Utilidades internas
   function slugify(text) {
     return String(text || "")
       .normalize("NFD")
@@ -348,43 +358,6 @@
     const ext = parts.length > 1 ? "." + parts.pop().toLowerCase().replace(/[^a-z0-9]/g, "") : "";
     const base = slugify(parts.join(".")) || "archivo";
     return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${base}${ext}`;
-  }
-
-  function generateId(prefix) {
-    if (window.crypto && typeof window.crypto.randomUUID === "function") {
-      return window.crypto.randomUUID();
-    }
-    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  }
-
-  function readLocal(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) {
-        localStorage.setItem(key, JSON.stringify(fallback));
-        return JSON.parse(JSON.stringify(fallback));
-      }
-      return JSON.parse(raw);
-    } catch {
-      return JSON.parse(JSON.stringify(fallback));
-    }
-  }
-
-  function writeLocal(key, data) {
-    try {
-      localStorage.setItem(key, JSON.stringify(data));
-    } catch (err) {
-      console.warn("No se pudo guardar en localStorage:", err);
-    }
-  }
-
-  function fileToDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
-      reader.readAsDataURL(file);
-    });
   }
 
   function formatCOP(value) {
@@ -413,16 +386,15 @@
   }
 
   function resolveAssetUrl(url) {
-    if (!url) return "assets/logo.jpeg";
+    if (!url) return "assets/opt/logo.jpg";
     if (/^(https?:|data:|blob:)/i.test(url)) return url;
     return encodeURI(url);
   }
 
-  // Enriquecer productos con nombre de categoría y galería normalizada
   function normalizeProducts(products, categories) {
     const map = new Map(categories.map((c) => [c.id, c.name]));
     return products.map((p) => {
-      const primary = p.image_url || "assets/logo.jpeg";
+      const primary = p.image_url || "assets/opt/logo.jpg";
       const rawGallery =
         Array.isArray(p.gallery) && p.gallery.length > 0
           ? p.gallery
@@ -444,62 +416,54 @@
   }
 
   // =========================================================================
-  // API PÚBLICA Y ADMINISTRATIVA
+  // API PÚBLICA Y ADMINISTRATIVA (SEGURA)
   // =========================================================================
 
   const DataService = {
     isLiveMode,
     config: cfg,
+    AVAILABLE_COLORS,
     formatCOP,
     formatDate,
     buildWhatsAppUrl,
     resolveAssetUrl,
     slugify,
 
-    // ---- AUTENTICACIÓN ----
+    // ---- AUTENTICACIÓN (EXCLUSIVA POR SUPABASE AUTH) ----
     async getSession() {
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient.auth.getSession();
-        if (error) throw error;
-        return data.session;
-      }
-      const localSession = localStorage.getItem(STORAGE_KEYS.LOCAL_ADMIN);
-      return localSession ? JSON.parse(localSession) : null;
+      if (!isLiveMode) return null;
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      return data.session;
     },
 
     async signIn(email, password) {
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email: email.trim(),
-          password
-        });
-        if (error) throw error;
-        return data.session;
+      if (!isLiveMode) {
+        throw new Error(
+          "Acceso bloqueado por seguridad: configura tus credenciales de Supabase en config.js y crea tu usuario administrador en Supabase Auth."
+        );
       }
-      const session = {
-        user: { email: email ? email.trim() : "admin@julifor3d.web.app" },
-        isLocal: true
-      };
-      localStorage.setItem(STORAGE_KEYS.LOCAL_ADMIN, JSON.stringify(session));
-      return session;
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
+      if (error) throw error;
+      return data.session;
     },
 
     async signOut() {
-      if (isLiveMode) {
-        const { error } = await supabaseClient.auth.signOut();
-        if (error) throw error;
-        return;
-      }
-      localStorage.removeItem(STORAGE_KEYS.LOCAL_ADMIN);
+      if (!isLiveMode) return;
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
     },
 
     onAuthStateChange(callback) {
-      if (isLiveMode) {
-        return supabaseClient.auth.onAuthStateChange((_event, session) => {
-          callback(session);
-        });
+      if (!isLiveMode) {
+        return { data: { subscription: { unsubscribe() {} } } };
       }
-      return { data: { subscription: { unsubscribe() {} } } };
+      return supabaseClient.auth.onAuthStateChange((_event, session) => {
+        callback(session);
+      });
     },
 
     // ---- CATEGORÍAS ----
@@ -512,54 +476,28 @@
         if (error) throw error;
         return data || [];
       }
-      return readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
+      return JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
     },
 
     async createCategory(name) {
+      if (!isLiveMode) throw new Error("Conecta Supabase para gestionar categorías.");
       const cleanName = String(name || "").trim();
       if (!cleanName) throw new Error("Ingresa un nombre para la categoría.");
       const slug = slugify(cleanName);
 
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient
-          .from("categories")
-          .insert([{ name: cleanName, slug }])
-          .select()
-          .single();
-        if (error) throw error;
-        return data;
-      }
-
-      const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
-      if (categories.some((c) => c.name.toLowerCase() === cleanName.toLowerCase())) {
-        throw new Error("Ya existe una categoría con ese nombre.");
-      }
-      const created = {
-        id: generateId("cat"),
-        name: cleanName,
-        slug,
-        created_at: new Date().toISOString()
-      };
-      categories.push(created);
-      writeLocal(STORAGE_KEYS.CATEGORIES, categories);
-      return created;
+      const { data, error } = await supabaseClient
+        .from("categories")
+        .insert([{ name: cleanName, slug }])
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
     },
 
     async deleteCategory(id) {
-      if (isLiveMode) {
-        const { error } = await supabaseClient.from("categories").delete().eq("id", id);
-        if (error) throw error;
-        return true;
-      }
-      const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES).filter(
-        (c) => c.id !== id
-      );
-      writeLocal(STORAGE_KEYS.CATEGORIES, categories);
-
-      const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS).map((p) =>
-        p.category_id === id ? { ...p, category_id: null, category_name: "Sin categoría" } : p
-      );
-      writeLocal(STORAGE_KEYS.PRODUCTS, products);
+      if (!isLiveMode) throw new Error("Conecta Supabase para gestionar categorías.");
+      const { error } = await supabaseClient.from("categories").delete().eq("id", id);
+      if (error) throw error;
       return true;
     },
 
@@ -576,65 +514,49 @@
         return normalizeProducts(data || [], categories);
       }
 
-      const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
-      const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS).filter(
-        (p) => p.active !== false
+      return normalizeProducts(
+        DEFAULT_PRODUCTS.filter((p) => p.active !== false),
+        DEFAULT_CATEGORIES
       );
-      return normalizeProducts(products, categories);
     },
 
     async getAllProducts() {
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient
-          .from("products")
-          .select("*, categories(id, name, slug)")
-          .order("created_at", { ascending: false });
-        if (error) throw error;
-        const categories = await this.getCategories();
-        return normalizeProducts(data || [], categories);
-      }
-
-      const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
-      const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
-      return normalizeProducts(products, categories);
+      if (!isLiveMode) throw new Error("Inicia sesión con Supabase Auth.");
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("*, categories(id, name, slug)")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      const categories = await this.getCategories();
+      return normalizeProducts(data || [], categories);
     },
 
     async uploadProductImage(file) {
       if (!file) return { image_url: null, image_path: null };
+      if (!isLiveMode) throw new Error("Conecta Supabase Storage para subir imágenes.");
 
-      if (isLiveMode) {
-        const bucket = cfg.STORAGE_BUCKET_PRODUCTS || "productos";
-        const filePath = sanitizeFilename(file.name);
-        const { error: uploadError } = await supabaseClient.storage
-          .from(bucket)
-          .upload(filePath, file, { cacheControl: "3600", upsert: false });
-        if (uploadError) throw uploadError;
+      const bucket = cfg.STORAGE_BUCKET_PRODUCTS || "productos";
+      const filePath = sanitizeFilename(file.name);
+      const { error: uploadError } = await supabaseClient.storage
+        .from(bucket)
+        .upload(filePath, file, { cacheControl: "2592000", upsert: false });
+      if (uploadError) throw uploadError;
 
-        const { data: publicData } = supabaseClient.storage
-          .from(bucket)
-          .getPublicUrl(filePath);
-        return {
-          image_url: publicData.publicUrl,
-          image_path: filePath
-        };
-      }
-
-      if (file.size > 2 * 1024 * 1024) {
-        throw new Error("En modo local la imagen debe pesar menos de 2 MB.");
-      }
-      const dataUrl = await fileToDataUrl(file);
+      const { data: publicData } = supabaseClient.storage
+        .from(bucket)
+        .getPublicUrl(filePath);
       return {
-        image_url: dataUrl,
-        image_path: `local/${file.name}`
+        image_url: publicData.publicUrl,
+        image_path: filePath
       };
     },
 
     async createProduct(payload, imageFile) {
+      if (!isLiveMode) throw new Error("Conecta Supabase para crear productos.");
       let imageInfo = {
-        image_url: payload.image_url || "assets/logo.jpeg",
+        image_url: payload.image_url || "assets/opt/logo.jpg",
         image_path: payload.image_path || null
       };
-
       if (imageFile) {
         imageInfo = await this.uploadProductImage(imageFile);
       }
@@ -649,32 +571,17 @@
         active: payload.active !== false
       };
 
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient
-          .from("products")
-          .insert([record])
-          .select("*, categories(id, name, slug)")
-          .single();
-        if (error) throw error;
-        return data;
-      }
-
-      const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
-      const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
-      const cat = categories.find((c) => c.id === record.category_id);
-      const created = {
-        ...record,
-        gallery: [record.image_url],
-        id: generateId("prod"),
-        category_name: cat ? cat.name : "Sin categoría",
-        created_at: new Date().toISOString()
-      };
-      products.unshift(created);
-      writeLocal(STORAGE_KEYS.PRODUCTS, products);
-      return created;
+      const { data, error } = await supabaseClient
+        .from("products")
+        .insert([record])
+        .select("*, categories(id, name, slug)")
+        .single();
+      if (error) throw error;
+      return data;
     },
 
     async updateProduct(id, payload, imageFile) {
+      if (!isLiveMode) throw new Error("Conecta Supabase para editar productos.");
       const updates = {
         name: String(payload.name || "").trim(),
         description: String(payload.description || "").trim(),
@@ -689,73 +596,37 @@
         updates.image_path = uploaded.image_path;
       }
 
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient
-          .from("products")
-          .update(updates)
-          .eq("id", id)
-          .select("*, categories(id, name, slug)")
-          .single();
-        if (error) throw error;
-        return data;
-      }
-
-      const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
-      const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
-      const cat = categories.find((c) => c.id === updates.category_id);
-
-      const updatedList = products.map((p) => {
-        if (p.id !== id) return p;
-        const nextGallery = updates.image_url
-          ? [updates.image_url, ...(Array.isArray(p.gallery) ? p.gallery.slice(1) : [])]
-          : p.gallery;
-        return {
-          ...p,
-          ...updates,
-          gallery: nextGallery,
-          category_name: cat ? cat.name : "Sin categoría",
-          updated_at: new Date().toISOString()
-        };
-      });
-      writeLocal(STORAGE_KEYS.PRODUCTS, updatedList);
-      return updatedList.find((p) => p.id === id);
+      const { data, error } = await supabaseClient
+        .from("products")
+        .update(updates)
+        .eq("id", id)
+        .select("*, categories(id, name, slug)")
+        .single();
+      if (error) throw error;
+      return data;
     },
 
     async toggleProductActive(id, active) {
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient
-          .from("products")
-          .update({ active: Boolean(active) })
-          .eq("id", id)
-          .select()
-          .single();
-        if (error) throw error;
-        return data;
-      }
-
-      const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS).map((p) =>
-        p.id === id ? { ...p, active: Boolean(active) } : p
-      );
-      writeLocal(STORAGE_KEYS.PRODUCTS, products);
-      return products.find((p) => p.id === id);
+      if (!isLiveMode) throw new Error("Conecta Supabase para modificar productos.");
+      const { data, error } = await supabaseClient
+        .from("products")
+        .update({ active: Boolean(active) })
+        .eq("id", id)
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
     },
 
     async deleteProduct(id, imagePath) {
-      if (isLiveMode) {
-        const { error } = await supabaseClient.from("products").delete().eq("id", id);
-        if (error) throw error;
+      if (!isLiveMode) throw new Error("Conecta Supabase para eliminar productos.");
+      const { error } = await supabaseClient.from("products").delete().eq("id", id);
+      if (error) throw error;
 
-        if (imagePath) {
-          const bucket = cfg.STORAGE_BUCKET_PRODUCTS || "productos";
-          await supabaseClient.storage.from(bucket).remove([imagePath]);
-        }
-        return true;
+      if (imagePath) {
+        const bucket = cfg.STORAGE_BUCKET_PRODUCTS || "productos";
+        await supabaseClient.storage.from(bucket).remove([imagePath]);
       }
-
-      const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS).filter(
-        (p) => p.id !== id
-      );
-      writeLocal(STORAGE_KEYS.PRODUCTS, products);
       return true;
     },
 
@@ -764,38 +635,22 @@
       let fileMeta = {
         file_url: null,
         file_path: null,
-        file_name: null
+        file_name: file ? file.name : null
       };
 
-      if (file) {
-        if (isLiveMode) {
-          const bucket = cfg.STORAGE_BUCKET_IDEAS || "ideas-clientes";
-          const filePath = sanitizeFilename(file.name);
-          const { error: uploadError } = await supabaseClient.storage
-            .from(bucket)
-            .upload(filePath, file, { cacheControl: "3600", upsert: false });
-          if (uploadError) throw uploadError;
+      if (file && isLiveMode) {
+        const bucket = cfg.STORAGE_BUCKET_IDEAS || "ideas-clientes";
+        const filePath = sanitizeFilename(file.name);
+        const { error: uploadError } = await supabaseClient.storage
+          .from(bucket)
+          .upload(filePath, file, { cacheControl: "3600", upsert: false });
+        if (uploadError) throw uploadError;
 
-          fileMeta = {
-            file_url: null,
-            file_path: filePath,
-            file_name: file.name
-          };
-        } else {
-          let previewUrl = null;
-          if (file.type && file.type.startsWith("image/") && file.size <= 1.5 * 1024 * 1024) {
-            try {
-              previewUrl = await fileToDataUrl(file);
-            } catch {
-              previewUrl = null;
-            }
-          }
-          fileMeta = {
-            file_url: previewUrl,
-            file_path: null,
-            file_name: file.name
-          };
-        }
+        fileMeta = {
+          file_url: null,
+          file_path: filePath,
+          file_name: file.name
+        };
       }
 
       const record = {
@@ -817,52 +672,32 @@
         return { ...record, live: true };
       }
 
-      await new Promise((r) => setTimeout(r, 320));
-      const ideas = readLocal(STORAGE_KEYS.IDEAS, DEFAULT_IDEAS);
-      const created = {
-        ...record,
-        id: generateId("idea"),
-        created_at: new Date().toISOString()
-      };
-      ideas.unshift(created);
-      writeLocal(STORAGE_KEYS.IDEAS, ideas);
-      return { ...created, live: false };
+      return { ...record, live: false };
     },
 
     async getIdeas() {
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient
-          .from("ideas")
-          .select("*")
-          .order("created_at", { ascending: false });
-        if (error) throw error;
-        return data || [];
-      }
-      return readLocal(STORAGE_KEYS.IDEAS, DEFAULT_IDEAS);
+      if (!isLiveMode) throw new Error("Inicia sesión con Supabase Auth.");
+      const { data, error } = await supabaseClient
+        .from("ideas")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data || [];
     },
 
     async updateIdeaStatus(id, status) {
+      if (!isLiveMode) throw new Error("Inicia sesión con Supabase Auth.");
       const allowed = ["nueva", "cotizada", "en producción", "entregada"];
-      if (!allowed.includes(status)) {
-        throw new Error("Estado no válido.");
-      }
+      if (!allowed.includes(status)) throw new Error("Estado no válido.");
 
-      if (isLiveMode) {
-        const { data, error } = await supabaseClient
-          .from("ideas")
-          .update({ status })
-          .eq("id", id)
-          .select()
-          .single();
-        if (error) throw error;
-        return data;
-      }
-
-      const ideas = readLocal(STORAGE_KEYS.IDEAS, DEFAULT_IDEAS).map((item) =>
-        item.id === id ? { ...item, status, updated_at: new Date().toISOString() } : item
-      );
-      writeLocal(STORAGE_KEYS.IDEAS, ideas);
-      return ideas.find((i) => i.id === id);
+      const { data, error } = await supabaseClient
+        .from("ideas")
+        .update({ status })
+        .eq("id", id)
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
     },
 
     async getIdeaFileUrl(idea) {

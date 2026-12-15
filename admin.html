@@ -6,7 +6,7 @@
   <title>Panel Administrativo | JuliFor3D</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#000000" />
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg" />
+  <link rel="icon" type="image/jpeg" href="assets/opt/logo.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,29 +21,19 @@
 <body class="admin-body">
   <div class="tech-bg" aria-hidden="true"></div>
 
-  <div id="adminDemoBanner" class="demo-banner hidden" role="status">
-    <span>
-      <strong>Modo demostración (sin conexión):</strong> los cambios se guardan en este navegador. Configura <code>config.js</code> para usar Supabase Auth, Database y Storage.
-    </span>
-  </div>
-
   <!-- ================= PANTALLA DE LOGIN ================= -->
   <section id="authScreen" class="auth-screen">
     <div class="neon-card auth-card">
       <div class="auth-header">
-        <img src="assets/logo.jpeg" alt="Logo JuliFor3D" class="auth-logo" />
+        <img src="assets/opt/logo.jpg" alt="Logo JuliFor3D" class="auth-logo" width="72" height="72" />
         <h1 class="brand-wordmark">JuliFor<span class="accent-3d">3D</span> Admin</h1>
-        <p>Inicia sesión con tu cuenta de Supabase Auth para gestionar el catálogo y las ideas de clientes.</p>
+        <p>Acceso privado exclusivo para el administrador mediante correo y contraseña de Supabase Auth.</p>
       </div>
 
-      <div id="authDemoBox" class="auth-demo-box hidden">
+      <div id="authConfigNotice" class="auth-demo-box hidden">
         <p>
-          <strong>Supabase aún no está configurado en <code>config.js</code>.</strong>
-          Puedes explorar y probar el panel completo en modo demostración local:
+          <strong>Acceso bloqueado por seguridad:</strong> aún no has conectado tu proyecto de Supabase en <code>config.js</code>. Crea tu usuario administrador en Supabase Auth y pega tus llaves para habilitar el inicio de sesión.
         </p>
-        <button type="button" id="enterDemoBtn" class="btn btn-secondary btn-sm" style="width: 100%;">
-          Entrar en modo demostración
-        </button>
       </div>
 
       <form id="loginForm" class="form-grid" style="grid-template-columns: 1fr;" novalidate>
@@ -53,7 +43,7 @@
             type="email"
             id="loginEmail"
             class="form-control"
-            placeholder="admin@julifor3d.com"
+            placeholder="tu-correo@julifor3d.com"
             autocomplete="email"
             required
           />
@@ -79,7 +69,7 @@
       </form>
 
       <div class="auth-back">
-        <a href="index.html">← Volver al sitio público de JuliFor3D</a>
+        <a href="https://julifor3d.web.app" rel="noopener">← Ir al sitio público (julifor3d.web.app)</a>
       </div>
     </div>
   </section>
@@ -88,17 +78,17 @@
   <div id="adminShell" class="admin-shell hidden">
     <header class="admin-topbar">
       <div class="container admin-topbar-inner">
-        <a href="index.html" class="nav-brand">
-          <img src="assets/logo.jpeg" alt="JuliFor3D" class="nav-logo" />
+        <a href="https://julifor3d.web.app" class="nav-brand" target="_blank" rel="noopener">
+          <img src="assets/opt/logo.jpg" alt="JuliFor3D" class="nav-logo" width="46" height="46" />
           <div class="nav-brand-text">
             <span class="brand-wordmark">JuliFor<span class="accent-3d">3D</span> · Admin</span>
-            <span class="nav-brand-sub">PANEL DE GESTIÓN</span>
+            <span class="nav-brand-sub">PANEL PRIVADO</span>
           </div>
         </a>
 
         <div class="admin-user-bar">
           <span id="adminUserEmail" class="user-pill"></span>
-          <a href="index.html" class="btn btn-ghost btn-sm">Ver sitio</a>
+          <a href="https://julifor3d.web.app" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Ver sitio</a>
           <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Cerrar sesión</button>
         </div>
       </div>

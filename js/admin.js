@@ -16,10 +16,8 @@
   };
 
   const els = {
-    adminDemoBanner: document.getElementById("adminDemoBanner"),
     authScreen: document.getElementById("authScreen"),
-    authDemoBox: document.getElementById("authDemoBox"),
-    enterDemoBtn: document.getElementById("enterDemoBtn"),
+    authConfigNotice: document.getElementById("authConfigNotice"),
     loginForm: document.getElementById("loginForm"),
     loginEmail: document.getElementById("loginEmail"),
     loginPassword: document.getElementById("loginPassword"),
@@ -617,15 +615,12 @@
 
   function initAuthHandlers() {
     if (!DS.isLiveMode) {
-      els.adminDemoBanner.classList.remove("hidden");
-      els.authDemoBox.classList.remove("hidden");
+      if (els.authConfigNotice) els.authConfigNotice.classList.remove("hidden");
+      els.loginEmail.disabled = true;
+      els.loginPassword.disabled = true;
+      els.loginSubmitBtn.disabled = true;
+      els.loginSubmitBtn.textContent = "Configura Supabase Auth en config.js";
     }
-
-    els.enterDemoBtn.addEventListener("click", async () => {
-      const session = await DS.signIn("demo@julifor3d.com", "demo");
-      showToast("Sesión de demostración iniciada.", "success");
-      await applySession(session);
-    });
 
     els.loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();

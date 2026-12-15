@@ -1,47 +1,120 @@
 {
-  "hosting": {
-    "public": ".",
-    "cleanUrls": true,
-    "trailingSlash": false,
-    "ignore": [
-      "firebase.json",
-      ".firebaserc",
-      ".gitignore",
-      ".git/**",
-      ".firebase/**",
-      "README.md",
-      "supabase_schema.sql",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "headers": [
-      {
-        "source": "**/*.@(jpg|jpeg|png|webp|svg|ico)",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "public, max-age=604800"
-          }
-        ]
-      },
-      {
-        "source": "**/*.@(css|js)",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "public, max-age=3600"
-          }
-        ]
-      },
-      {
-        "source": "**/*.html",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
-      }
-    ]
-  }
+  "hosting": [
+    {
+      "target": "public",
+      "public": ".",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": [
+        "firebase.json",
+        ".firebaserc",
+        ".gitignore",
+        ".git/**",
+        ".firebase/**",
+        "README.md",
+        "supabase_schema.sql",
+        "admin.html",
+        "css/admin.css",
+        "js/admin.js",
+        "productos/**",
+        "assets/logo.jpeg",
+        "assets/mascota.jpeg",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/admin",
+          "destination": "/",
+          "type": 302
+        },
+        {
+          "source": "/admin.html",
+          "destination": "/",
+          "type": 302
+        }
+      ],
+      "headers": [
+        {
+          "source": "assets/opt/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=2592000"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(css|js)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "panel",
+      "public": ".",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": [
+        "firebase.json",
+        ".firebaserc",
+        ".gitignore",
+        ".git/**",
+        ".firebase/**",
+        "README.md",
+        "supabase_schema.sql",
+        "index.html",
+        "js/app.js",
+        "productos/**",
+        "assets/logo.jpeg",
+        "assets/mascota.jpeg",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "/",
+          "destination": "/admin.html"
+        },
+        {
+          "source": "**",
+          "destination": "/admin.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

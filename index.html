@@ -10,8 +10,9 @@
   />
   <meta name="theme-color" content="#000000" />
   <link rel="canonical" href="https://julifor3d.web.app/" />
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg" />
-  <link rel="apple-touch-icon" href="assets/logo.jpeg" />
+  <link rel="icon" type="image/jpeg" href="assets/opt/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/opt/logo.jpg" />
+  <link rel="preload" as="image" href="assets/opt/mascota.jpg" fetchpriority="high" />
 
   <!-- Open Graph / Redes Sociales y WhatsApp -->
   <meta property="og:type" content="website" />
@@ -19,16 +20,16 @@
   <meta property="og:title" content="JuliFor3D | Tus ideas toman forma" />
   <meta
     property="og:description"
-    content="Impresión 3D multicolor, figuras, clickers, llaveros y proyectos personalizados en Bogotá. Explora nuestro catálogo y pide por WhatsApp."
+    content="Impresión 3D multicolor, figuras, clickers, llaveros y proyectos personalizados en Bogotá. Elige tus colores y tamaño, y pide por WhatsApp."
   />
-  <meta property="og:image" content="https://julifor3d.web.app/assets/logo.jpeg" />
+  <meta property="og:image" content="https://julifor3d.web.app/assets/opt/logo-og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JuliFor3D | Ideas · Diseño · Impresión 3D" />
   <meta
     name="twitter:description"
     content="Figuras, clickers, llaveros y diseños 3D personalizados en Bogotá, Colombia."
   />
-  <meta name="twitter:image" content="https://julifor3d.web.app/assets/logo.jpeg" />
+  <meta name="twitter:image" content="https://julifor3d.web.app/assets/opt/logo-og.jpg" />
 
   <!-- Tipografías Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +48,7 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="#inicio" class="nav-brand" aria-label="JuliFor3D Inicio">
-        <img src="assets/logo.jpeg" alt="Logo JuliFor3D" class="nav-logo" />
+        <img src="assets/opt/logo.jpg" alt="Logo JuliFor3D" class="nav-logo" width="46" height="46" />
         <div class="nav-brand-text">
           <span class="brand-wordmark">JuliFor<span class="accent-3d">3D</span></span>
           <span class="nav-brand-sub">IDEAS · DISEÑO · IMPRESIÓN 3D</span>
@@ -59,8 +60,8 @@
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#colores">Colores</a></li>
           <li><a href="#mi-idea">Mi idea</a></li>
-          <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -105,7 +106,7 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-badge-row">
-            <img src="assets/logo.jpeg" alt="Emblema JuliFor3D" class="hero-logo-mini" />
+            <img src="assets/opt/logo.jpg" alt="Emblema JuliFor3D" class="hero-logo-mini" width="58" height="58" />
             <div class="hero-brand-stack">
               <h1 class="hero-title brand-wordmark">
                 JuliFor<span class="accent-3d">3D</span>
@@ -170,9 +171,11 @@
             <div class="mascot-aura" aria-hidden="true"></div>
             <div class="mascot-ring" aria-hidden="true"></div>
             <img
-              src="assets/mascota.jpeg"
+              src="assets/opt/mascota.jpg"
               alt="Lobo JF, mascota oficial de JuliFor3D"
               class="mascot-img"
+              width="410"
+              height="510"
               fetchpriority="high"
             />
             <div class="mascot-tag">
@@ -306,7 +309,7 @@
           <span class="section-tag">02 · Catálogo</span>
           <h2 class="section-title">Explora nuestras <span>creaciones 3D</span></h2>
           <p class="section-subtitle">
-            Haz clic en cualquier producto para ver toda su galería de fotos reales, detalles y pedirlo directamente por WhatsApp.
+            Haz clic en cualquier producto para ver su galería completa, elegir el color que prefieras o pedirlo en otro tamaño (el precio puede variar según el tamaño).
           </p>
         </div>
 
@@ -351,11 +354,36 @@
       </div>
     </section>
 
+    <!-- ================= COLORES Y PERSONALIZACIÓN ================= -->
+    <section id="colores" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 · Colores y Tamaño</span>
+          <h2 class="section-title">Personaliza <span>tu color y tamaño</span></h2>
+          <p class="section-subtitle">
+            Cualquier figura, clicker, llavero o diseño personalizado se puede fabricar en los colores que elijas de nuestra paleta disponible.
+          </p>
+        </div>
+
+        <div class="custom-size-banner">
+          <div class="custom-size-banner-text">
+            <strong>¿Lo quieres más grande, más pequeño o en otros colores?</strong>
+            <p>
+              El <strong>tamaño de cualquier producto se puede modificar</strong> a tu gusto; ten en cuenta que <strong>el precio puede variar según el tamaño</strong>, los gramos de material y la combinación de colores elegida.
+            </p>
+          </div>
+          <a href="#mi-idea" class="btn btn-primary btn-sm">Cotizar tamaño especial</a>
+        </div>
+
+        <div id="colorsCatalogGrid" class="colors-grid" aria-label="Paleta de 12 colores disponibles"></div>
+      </div>
+    </section>
+
     <!-- ================= MI IDEA (FORMULARIO) ================= -->
     <section id="mi-idea" class="section reveal">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">03 · Mi Idea</span>
+          <span class="section-tag">04 · Mi Idea</span>
           <h2 class="section-title">Cuéntanos tu <span>proyecto personalizado</span></h2>
           <p class="section-subtitle">
             ¿Tienes un boceto, una foto de referencia o un archivo <code>.STL</code>? Envíalo aquí y te preparamos tu cotización.
@@ -453,8 +481,13 @@
                   id="ideaColors"
                   name="colors"
                   class="form-control"
-                  placeholder="Ej: Negro mate, azul neón y blanco"
+                  placeholder="Toca abajo o escribe los colores que prefieres"
                 />
+              </div>
+
+              <div class="form-group full">
+                <span class="form-label">Selecciona rápidamente de nuestros 12 colores disponibles:</span>
+                <div id="ideaColorChips" class="color-chips-wrap" role="group" aria-label="Selector rápido de colores"></div>
               </div>
 
               <div class="form-group full">
@@ -507,7 +540,7 @@
     <section id="como-funciona" class="section reveal">
       <div class="container">
         <div class="section-header centered">
-          <span class="section-tag">04 · Cómo Funciona</span>
+          <span class="section-tag">05 · Cómo Funciona</span>
           <h2 class="section-title">De la idea a tus manos en <span>4 pasos</span></h2>
           <p class="section-subtitle">
             Un proceso claro, ágil y acompañado en cada etapa de fabricación.
@@ -578,7 +611,7 @@
       <div class="container">
         <div class="neon-card rules-box">
           <div class="section-header" style="margin-bottom: 12px;">
-            <span class="section-tag">05 · Cotización y Entregas</span>
+            <span class="section-tag">06 · Cotización y Entregas</span>
             <h2 class="section-title">Información clara antes de <span>tu pedido</span></h2>
           </div>
 
@@ -592,7 +625,7 @@
               </div>
               <h3>¿De qué depende el precio?</h3>
               <p>
-                Cada cotización se calcula según los <strong>gramos de material</strong>, el <strong>tiempo de impresión</strong>, si requiere <strong>diseño 3D desde cero</strong> y la <strong>cantidad de colores (multicolor)</strong>.
+                El tamaño se puede ajustar a tu gusto y el precio varía según el <strong>tamaño final</strong>, los <strong>gramos de material</strong>, el <strong>tiempo de impresión</strong>, si requiere <strong>diseño 3D</strong> y la <strong>cantidad de colores (multicolor)</strong>.
               </p>
             </div>
 
@@ -630,7 +663,7 @@
     <section id="contacto" class="section reveal">
       <div class="container">
         <div class="neon-card contact-banner">
-          <span class="section-tag">06 · Contacto</span>
+          <span class="section-tag">07 · Contacto</span>
           <p class="closing-phrase">¡Tu idea, nuestro próximo proyecto!</p>
           <p class="section-subtitle">
             Escríbenos o síguenos en redes sociales para ver nuestras impresiones recientes, procesos multicolor y novedades.
@@ -692,20 +725,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/logo.jpeg" alt="JuliFor3D" />
+        <img src="assets/opt/logo.jpg" alt="JuliFor3D" width="38" height="38" loading="lazy" />
         <div>
           <p class="brand-wordmark">JuliFor<span class="accent-3d">3D</span></p>
           <p class="footer-meta">IDEAS · DISEÑO · IMPRESIÓN 3D · Entregas únicamente en Bogotá, Colombia.</p>
         </div>
       </div>
 
-      <a href="admin.html" class="footer-admin-link">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        Panel administrativo
-      </a>
+      <p class="footer-meta">© JuliFor3D · Solo WhatsApp: 350 657 4615</p>
     </div>
   </footer>
 
@@ -742,6 +769,26 @@
           <h3 id="modalProductTitle" class="modal-title"></h3>
           <p id="modalProductPrice" class="modal-price"></p>
           <p id="modalProductDesc" class="modal-desc"></p>
+
+          <div class="modal-customize-box">
+            <div class="customize-heading">
+              <span>Elige tus colores (opcional)</span>
+              <small id="modalSelectedColorsLabel">Colores de la foto</small>
+            </div>
+            <div id="modalColorChips" class="color-chips-wrap" role="group" aria-label="Elegir color para este producto"></div>
+
+            <div class="customize-heading" style="margin-top: 4px;">
+              <span>Tamaño del producto</span>
+            </div>
+            <div id="modalSizeOptions" class="size-options" role="group" aria-label="Elegir tamaño">
+              <button type="button" class="size-pill active" data-size="estandar">Tamaño estándar</button>
+              <button type="button" class="size-pill" data-size="personalizado">Otro tamaño (cotizar)</button>
+            </div>
+            <p class="size-disclaimer">
+              * El tamaño se puede modificar a tu gusto y el precio puede variar según el tamaño final y los colores elegidos.
+            </p>
+          </div>
+
           <p class="modal-note">
             Producción bajo pedido con anticipo del 50%. Entregas únicamente en Bogotá, Colombia.
           </p>

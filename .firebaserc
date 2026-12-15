@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "julifor3d"
+  },
+  "targets": {
+    "julifor3d": {
+      "hosting": {
+        "public": [
+          "julifor3d"
+        ],
+        "panel": [
+          "julifor3d-panel"
+        ]
+      }
+    }
   }
 }

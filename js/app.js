@@ -4,6 +4,7 @@
 
 (function () {
   const DS = window.JuliForData;
+  const COLORS = DS.AVAILABLE_COLORS || [];
 
   const state = {
     categories: [],
@@ -12,8 +13,12 @@
     searchQuery: "",
     sortBy: "featured",
     selectedFile: null,
+    activeModalProduct: null,
     modalGallery: [],
-    modalIndex: 0
+    modalIndex: 0,
+    modalSelectedColors: [],
+    modalSelectedSize: "estandar",
+    ideaSelectedColors: []
   };
 
   // Referencias del DOM
@@ -25,6 +30,9 @@
     catalogCount: document.getElementById("catalogCount"),
     categoryFilters: document.getElementById("categoryFilters"),
     catalogGrid: document.getElementById("catalogGrid"),
+
+    // Sección de 12 colores
+    colorsCatalogGrid: document.getElementById("colorsCatalogGrid"),
 
     // Modal producto y galería
     productModal: document.getElementById("productModal"),
@@ -38,10 +46,16 @@
     modalProductTitle: document.getElementById("modalProductTitle"),
     modalProductPrice: document.getElementById("modalProductPrice"),
     modalProductDesc: document.getElementById("modalProductDesc"),
+    modalColorChips: document.getElementById("modalColorChips"),
+    modalSelectedColorsLabel: document.getElementById("modalSelectedColorsLabel"),
+    modalSizeOptions: document.getElementById("modalSizeOptions"),
     modalWhatsappBtn: document.getElementById("modalWhatsappBtn"),
 
     // Formulario Mi idea
     ideaForm: document.getElementById("ideaForm"),
+    ideaColors: document.getElementById("ideaColors"),
+    ideaMulticolor: document.getElementById("ideaMulticolor"),
+    ideaColorChips: document.getElementById("ideaColorChips"),
     ideaFile: document.getElementById("ideaFile"),
     fileDropzone: document.getElementById("fileDropzone"),
     fileSelectedPill: document.getElementById("fileSelectedPill"),
@@ -53,7 +67,6 @@
     toastContainer: document.getElementById("toastContainer")
   };
 
-  // Utilidad anti-XSS
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -132,10 +145,70 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.06 }
     );
 
     items.forEach((el) => observer.observe(el));
+  }
+
+  // ---- Renderizar sección de 12 colores disponibles ----
+  function renderColorsShowcase() {
+    if (!els.colorsCatalogGrid || !COLORS.length) return;
+
+    els.colorsCatalogGrid.innerHTML = COLORS.map(
+      (c) => `
+        <div class="color-card">
+          <span
+            class="color-swatch ${c.silk ? "silk" : ""}"
+            style="background-color: ${escapeHtml(c.hex)};"
+            aria-hidden="true"
+          ></span>
+          <div class="color-card-info">
+            <span class="color-card-name">${escapeHtml(c.name)}</span>
+            <span class="color-card-material">${escapeHtml(c.material)}</span>
+          </div>
+        </div>
+      `
+    ).join("");
+  }
+
+  // ---- Selector rápido de colores en formulario Mi Idea ----
+  function renderIdeaColorChips() {
+    if (!els.ideaColorChips || !COLORS.length) return;
+
+    els.ideaColorChips.innerHTML = COLORS.map((c) => {
+      const isSelected = state.ideaSelectedColors.includes(c.name);
+      return `
+        <button
+          type="button"
+          class="color-chip ${isSelected ? "selected" : ""}"
+          data-idea-color="${escapeHtml(c.name)}"
+          aria-pressed="${isSelected}"
+        >
+          <span class="chip-dot ${c.silk ? "silk" : ""}" style="background-color: ${escapeHtml(c.hex)};"></span>
+          <span>${escapeHtml(c.name)}</span>
+        </button>
+      `;
+    }).join("");
+
+    els.ideaColorChips.querySelectorAll(".color-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.ideaColor;
+        const idx = state.ideaSelectedColors.indexOf(name);
+        if (idx >= 0) {
+          state.ideaSelectedColors.splice(idx, 1);
+        } else {
+          state.ideaSelectedColors.push(name);
+        }
+        if (els.ideaColors) {
+          els.ideaColors.value = state.ideaSelectedColors.join(", ");
+        }
+        if (els.ideaMulticolor && state.ideaSelectedColors.length >= 2) {
+          els.ideaMulticolor.checked = true;
+        }
+        renderIdeaColorChips();
+      });
+    });
   }
 
   // ---- Catálogo ----
@@ -236,7 +309,7 @@
       const total = state.products.length;
       els.catalogCount.innerHTML =
         filtered.length === total
-          ? `Mostrando <strong>${total}</strong> productos disponibles`
+          ? `Mostrando <strong>${total}</strong> productos disponibles · Colores y tamaños personalizables`
           : `Mostrando <strong>${filtered.length}</strong> de ${total} productos`;
     }
 
@@ -251,9 +324,12 @@
     }
 
     els.catalogGrid.innerHTML = filtered
-      .map((prod) => {
+      .map((prod, idx) => {
         const imgSrc = DS.resolveAssetUrl(prod.image_url);
         const photoCount = Array.isArray(prod.gallery) ? prod.gallery.length : 1;
+        const loadingAttr = idx < 4 ? "eager" : "lazy";
+        const priorityAttr = idx < 4 ? 'fetchpriority="high"' : "";
+
         return `
           <article class="neon-card product-card" tabindex="0" role="button" data-product-id="${escapeHtml(prod.id)}" aria-label="Ver detalles de ${escapeHtml(prod.name)}">
             <div class="product-thumb-wrap">
@@ -261,8 +337,11 @@
                 src="${escapeHtml(imgSrc)}"
                 alt="${escapeHtml(prod.name)}"
                 class="product-thumb"
-                loading="lazy"
+                width="580"
+                height="435"
+                loading="${loadingAttr}"
                 decoding="async"
+                ${priorityAttr}
               />
               <span class="product-category-badge">${escapeHtml(prod.category_name)}</span>
               ${
@@ -306,7 +385,71 @@
     });
   }
 
-  // ---- Modal de producto con galería interactiva ----
+  // ---- Modal de producto con galería + selector de color y tamaño ----
+  function updateModalWhatsAppLink() {
+    const product = state.activeModalProduct;
+    if (!product) return;
+
+    const priceText = DS.formatCOP(product.price_cop);
+    const parts = [`Hola JuliFor3D! Me interesa pedir "${product.name}" (${priceText}).`];
+
+    if (state.modalSelectedColors.length > 0) {
+      parts.push(`Colores elegidos: ${state.modalSelectedColors.join(", ")}.`);
+    } else {
+      parts.push("Colores: como en la foto.");
+    }
+
+    if (state.modalSelectedSize === "personalizado") {
+      parts.push("Quisiera cambiar el tamaño (sé que el precio puede variar según el tamaño).");
+    } else {
+      parts.push("Tamaño: estándar.");
+    }
+
+    parts.push("¿Cómo coordinamos el pedido en Bogotá?");
+    els.modalWhatsappBtn.href = DS.buildWhatsAppUrl(parts.join(" "));
+  }
+
+  function renderModalColorChips() {
+    if (!els.modalColorChips || !COLORS.length) return;
+
+    els.modalColorChips.innerHTML = COLORS.map((c) => {
+      const isSelected = state.modalSelectedColors.includes(c.name);
+      return `
+        <button
+          type="button"
+          class="color-chip ${isSelected ? "selected" : ""}"
+          data-modal-color="${escapeHtml(c.name)}"
+          aria-pressed="${isSelected}"
+          title="${escapeHtml(c.name)} (${escapeHtml(c.material)})"
+        >
+          <span class="chip-dot ${c.silk ? "silk" : ""}" style="background-color: ${escapeHtml(c.hex)};"></span>
+          <span>${escapeHtml(c.name)}</span>
+        </button>
+      `;
+    }).join("");
+
+    if (els.modalSelectedColorsLabel) {
+      els.modalSelectedColorsLabel.textContent =
+        state.modalSelectedColors.length > 0
+          ? state.modalSelectedColors.join(", ")
+          : "Colores de la foto";
+    }
+
+    els.modalColorChips.querySelectorAll(".color-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.modalColor;
+        const idx = state.modalSelectedColors.indexOf(name);
+        if (idx >= 0) {
+          state.modalSelectedColors.splice(idx, 1);
+        } else {
+          state.modalSelectedColors.push(name);
+        }
+        renderModalColorChips();
+        updateModalWhatsAppLink();
+      });
+    });
+  }
+
   function renderModalGallerySlide(index) {
     const total = state.modalGallery.length;
     if (!total) return;
@@ -314,7 +457,7 @@
     state.modalIndex = ((index % total) + total) % total;
     const currentUrl = state.modalGallery[state.modalIndex];
 
-    els.modalProductImg.style.opacity = "0.35";
+    els.modalProductImg.style.opacity = "0.4";
     els.modalProductImg.src = currentUrl;
     requestAnimationFrame(() => {
       els.modalProductImg.style.opacity = "1";
@@ -334,7 +477,19 @@
     }
   }
 
+  function preloadGalleryImages(urls) {
+    urls.forEach((url) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+    });
+  }
+
   function openProductModal(product) {
+    state.activeModalProduct = product;
+    state.modalSelectedColors = [];
+    state.modalSelectedSize = "estandar";
+
     const priceText = DS.formatCOP(product.price_cop);
     const rawGallery =
       Array.isArray(product.gallery) && product.gallery.length > 0
@@ -367,7 +522,7 @@
               data-thumb-index="${idx}"
               aria-label="Ver foto ${idx + 1} de ${escapeHtml(product.name)}"
             >
-              <img src="${escapeHtml(url)}" alt="Miniatura ${idx + 1}" loading="lazy" />
+              <img src="${escapeHtml(url)}" alt="Miniatura ${idx + 1}" loading="lazy" decoding="async" />
             </button>
           `
         )
@@ -378,18 +533,28 @@
           renderModalGallerySlide(Number(btn.dataset.thumbIndex));
         });
       });
+
+      // Precargar el resto de ángulos en segundo plano para cambio instantáneo
+      preloadGalleryImages(state.modalGallery.slice(1));
     } else {
       els.modalThumbs.innerHTML = "";
     }
 
-    renderModalGallerySlide(0);
+    // Reset botones de tamaño
+    if (els.modalSizeOptions) {
+      els.modalSizeOptions.querySelectorAll(".size-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.size === "estandar");
+      });
+    }
 
-    const waMessage = `Hola JuliFor3D! Me interesa pedir el producto "${product.name}" (${priceText}). ¿Cómo coordinamos el pedido en Bogotá?`;
-    els.modalWhatsappBtn.href = DS.buildWhatsAppUrl(waMessage);
+    renderModalGallerySlide(0);
+    renderModalColorChips();
+    updateModalWhatsAppLink();
 
     els.productModal.classList.add("open");
     els.productModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    els.productModal.querySelector(".modal-dialog").scrollTop = 0;
     els.modalCloseBtn.focus();
   }
 
@@ -397,6 +562,7 @@
     els.productModal.classList.remove("open");
     els.productModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    state.activeModalProduct = null;
   }
 
   function initModal() {
@@ -411,6 +577,18 @@
     els.galleryNextBtn.addEventListener("click", () =>
       renderModalGallerySlide(state.modalIndex + 1)
     );
+
+    if (els.modalSizeOptions) {
+      els.modalSizeOptions.querySelectorAll(".size-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modalSelectedSize = btn.dataset.size;
+          els.modalSizeOptions.querySelectorAll(".size-pill").forEach((b) => {
+            b.classList.toggle("active", b.dataset.size === state.modalSelectedSize);
+          });
+          updateModalWhatsAppLink();
+        });
+      });
+    }
 
     // Soporte swipe táctil en celular para cambiar de foto
     let touchStartX = 0;
@@ -457,7 +635,7 @@
 
   function validateReferenceFile(file) {
     if (!file) return null;
-    const maxBytes = 25 * 1024 * 1024; // 25 MB
+    const maxBytes = 25 * 1024 * 1024;
     if (file.size > maxBytes) {
       return "El archivo supera el tamaño máximo permitido de 25 MB.";
     }
@@ -537,7 +715,7 @@
       const description = String(fd.get("description") || "").trim();
       const approx_size = String(fd.get("approx_size") || "").trim();
       const colors = String(fd.get("colors") || "").trim();
-      const is_multicolor = Boolean(document.getElementById("ideaMulticolor").checked);
+      const is_multicolor = Boolean(els.ideaMulticolor && els.ideaMulticolor.checked);
       const fileName = state.selectedFile ? state.selectedFile.name : "";
 
       if (!client_name || !contact || !description) {
@@ -593,6 +771,8 @@
 
         showToast("¡Solicitud lista para cotizar!", "success");
         els.ideaForm.reset();
+        state.ideaSelectedColors = [];
+        renderIdeaColorChips();
         setSelectedFile(null);
       } catch (err) {
         console.error("Error enviando idea:", err);
@@ -611,6 +791,8 @@
   function init() {
     initNavbar();
     initRevealAnimations();
+    renderColorsShowcase();
+    renderIdeaColorChips();
     initModal();
     initIdeaForm();
 
