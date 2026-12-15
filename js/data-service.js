@@ -1,167 +1,318 @@
 /**
- * JuliFor3D - Capa de datos unificada (Supabase + Modo Demo sin conexión)
+ * JuliFor3D - Capa de datos unificada (Catálogo real local + Supabase en vivo)
  * -------------------------------------------------------------------------
  * Si `SUPABASE_URL` y `SUPABASE_ANON_KEY` están configurados en `config.js`,
- * todas las operaciones se conectan en vivo con Supabase (Database, Storage y Auth).
- * Si están vacíos, opera en modo demostración con datos realistas en localStorage.
+ * las operaciones se sincronizan en vivo con Supabase (Database, Storage y Auth).
+ * Mientras no se conecte Supabase, el catálogo oficial real de JuliFor3D
+ * funciona al 100% desde los archivos del proyecto con gestión local.
  */
 
 (function () {
   const cfg = window.JULIFOR_CONFIG || {};
 
   const STORAGE_KEYS = {
-    CATEGORIES: "julifor3d_demo_categories_v1",
-    PRODUCTS: "julifor3d_demo_products_v1",
-    IDEAS: "julifor3d_demo_ideas_v1",
-    DEMO_ADMIN: "julifor3d_demo_admin_session_v1"
+    CATEGORIES: "julifor3d_catalog_categories_v2",
+    PRODUCTS: "julifor3d_catalog_products_v2",
+    IDEAS: "julifor3d_catalog_ideas_v2",
+    LOCAL_ADMIN: "julifor3d_local_admin_session_v2"
   };
 
   const DEFAULT_CATEGORIES = [
-    { id: "cat-figuras", name: "Figuras", slug: "figuras", created_at: "2026-01-10T12:00:00Z" },
-    { id: "cat-decoracion", name: "Decoración", slug: "decoracion", created_at: "2026-01-10T12:01:00Z" },
-    { id: "cat-soportes", name: "Soportes y hogar", slug: "soportes-y-hogar", created_at: "2026-01-10T12:02:00Z" },
-    { id: "cat-llaveros", name: "Llaveros", slug: "llaveros", created_at: "2026-01-10T12:03:00Z" }
+    { id: "cat-figuras", name: "Figuras", slug: "figuras", created_at: "2026-03-01T12:00:00Z" },
+    { id: "cat-clickers", name: "Clickers", slug: "clickers", created_at: "2026-03-01T12:01:00Z" },
+    { id: "cat-llaveros", name: "Llaveros", slug: "llaveros", created_at: "2026-03-01T12:02:00Z" },
+    { id: "cat-decoracion", name: "Decoración", slug: "decoracion", created_at: "2026-03-01T12:03:00Z" },
+    { id: "cat-accesorios", name: "Accesorios", slug: "accesorios", created_at: "2026-03-01T12:04:00Z" }
   ];
 
   const DEFAULT_PRODUCTS = [
     {
-      id: "prod-lobo-jf",
-      name: "Figura Coleccionable Lobo JF (Multicolor)",
+      id: "prod-pokeball",
+      name: "Pokéball Funcional Coleccionable",
       description:
-        "Nuestra mascota oficial impresa en 3D multicolor de alta precisión en PLA+ premium. Ideal para escritorios, setups gamer y coleccionistas. Altura aproximada: 16 cm con base estable.",
-      price_cop: 95000,
+        "Pokéball impresa en 3D multicolor (rojo, blanco y negro) con mecanismo funcional de bisagra y botón frontal que permite abrirla y cerrarla. Incluye base negra de exhibición, perfecta para coleccionistas, decoración de setup o como estuche sorpresa.",
+      price_cop: 40000,
       category_id: "cat-figuras",
       category_name: "Figuras",
-      image_url: "assets/mascota.jpeg",
+      badge: "Destacado",
+      image_url: "productos/Pokeball/Portada.jpeg",
+      gallery: [
+        "productos/Pokeball/Portada.jpeg",
+        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4.jpeg",
+        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4 (1).jpeg",
+        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4 (2).jpeg",
+        "productos/Pokeball/Gemini_Generated_Image_lpt4wmlpt4wmlpt4 (3).jpeg"
+      ],
       image_path: null,
       active: true,
-      created_at: "2026-02-01T15:00:00Z"
+      featured_order: 1,
+      created_at: "2026-03-10T15:00:00Z"
+    },
+    {
+      id: "prod-grogu-clicker",
+      name: "Grogu Clicker Antiestrés",
+      description:
+        "Fidget clicker de Grogu en su cápsula flotante impreso en 3D multicolor (verde, marrón, gris y detalles rosas en las orejas). Incorpora switch mecánico con sonido y sensación táctil súper satisfactoria para aliviar el estrés en el escritorio.",
+      price_cop: 22000,
+      category_id: "cat-clickers",
+      category_name: "Clickers",
+      badge: "Click táctil",
+      image_url: "productos/Grogu clicker/portada.jpeg",
+      gallery: [
+        "productos/Grogu clicker/portada.jpeg",
+        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (1).jpeg",
+        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (2).jpeg",
+        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (3).jpeg",
+        "productos/Grogu clicker/Gemini_Generated_Image_8lepss8lepss8lep (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 2,
+      created_at: "2026-03-10T14:55:00Z"
     },
     {
       id: "prod-dragon-articulado",
-      name: "Dragón Articulado Azul Neón",
+      name: "Dragón Articulado Multicolor",
       description:
-        "Figura articulada flexible impresa de una sola pieza (print-in-place) en filamento PLA+ seda azul eléctrico y negro. Largo aproximado de 32 cm, acabado brillante y movimiento suave.",
-      price_cop: 68000,
+        "Dragón flexible articulado impreso en 3D de una sola pieza con textura de escamas, cuernos, garras móviles y acabado bicolor verde y blanco. Ideal como figura decorativa, fidget de escritorio o regalo original.",
+      price_cop: 20000,
       category_id: "cat-figuras",
       category_name: "Figuras",
-      image_url: "assets/demo/dragon-articulado.svg",
+      badge: "Articulado",
+      image_url: "productos/Dragon articulado/portada.jpeg",
+      gallery: [
+        "productos/Dragon articulado/portada.jpeg",
+        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (1).jpeg",
+        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (2).jpeg",
+        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (3).jpeg",
+        "productos/Dragon articulado/Gemini_Generated_Image_9hvg69hvg69hvg69 (4).jpeg"
+      ],
       image_path: null,
       active: true,
-      created_at: "2026-02-02T15:00:00Z"
+      featured_order: 3,
+      created_at: "2026-03-10T14:50:00Z"
     },
     {
-      id: "prod-jarron-voronoi",
-      name: "Jarrón Geométrico Espiral",
+      id: "prod-luffy-pared",
+      name: "Cuadro Silueta Luffy para Pared",
       description:
-        "Florero decorativo de estilo minimalista con costillas espirales y textura Voronoi. Perfecto para flores secas o decoración moderna en sala y oficina. Disponible en negro mate, blanco o azul neón.",
-      price_cop: 52000,
-      category_id: "cat-decoracion",
-      category_name: "Decoración",
-      image_url: "assets/demo/jarron-voronoi.svg",
-      image_path: null,
-      active: true,
-      created_at: "2026-02-03T15:00:00Z"
-    },
-    {
-      id: "prod-lampara-luna",
-      name: "Lámpara Luna Litofanía Personalizable",
-      description:
-        "Esfera lunar impresa en 3D con textura hiperrealista de cráteres y base geométrica minimalista. Incluye luz LED cálida o fría. También podemos personalizarla con tu fotografía en litofanía.",
-      price_cop: 85000,
-      category_id: "cat-decoracion",
-      category_name: "Decoración",
-      image_url: "assets/demo/lampara-luna.svg",
-      image_path: null,
-      active: true,
-      created_at: "2026-02-04T15:00:00Z"
-    },
-    {
-      id: "prod-soporte-celular",
-      name: "Base Organizador de Escritorio + Celular",
-      description:
-        "Soporte ergonómico para celular con ranura para cable de carga y compartimento modular para esferos, memorias USB o tarjetas. Fabricado en PLA+ resistente en combinación negro y azul.",
-      price_cop: 42000,
-      category_id: "cat-soportes",
-      category_name: "Soportes y hogar",
-      image_url: "assets/demo/soporte-celular.svg",
-      image_path: null,
-      active: true,
-      created_at: "2026-02-05T15:00:00Z"
-    },
-    {
-      id: "prod-soporte-audifonos",
-      name: "Soporte Gamer para Audífonos Hex",
-      description:
-        "Base hexagonal robusta con soporte superior curvo para cuidar la diadema de tus audífonos. Se puede personalizar con tu gamertag o iniciales en relieve multicolor.",
-      price_cop: 48000,
-      category_id: "cat-soportes",
-      category_name: "Soportes y hogar",
-      image_url: "assets/demo/soporte-audifonos.svg",
-      image_path: null,
-      active: true,
-      created_at: "2026-02-06T15:00:00Z"
-    },
-    {
-      id: "prod-llavero-cubo",
-      name: "Llavero Cubo 3D Personalizado",
-      description:
-        "Llavero estilo cubo isométrico con tus iniciales o logotipo en tres caras a dos o tres colores. Incluye argolla metálica reforzada. Ideal para regalos o detalles corporativos.",
-      price_cop: 18000,
-      category_id: "cat-llaveros",
-      category_name: "Llaveros",
-      image_url: "assets/demo/llavero-cubo-jf.svg",
-      image_path: null,
-      active: true,
-      created_at: "2026-02-07T15:00:00Z"
-    },
-    {
-      id: "prod-llavero-placa",
-      name: "Llavero Placa Nombre / QR Multicolor",
-      description:
-        "Placa en relieve multicolor con tu nombre, marca o código QR funcional (Instagram, WhatsApp o Wi-Fi). Liviano, resistente al uso diario y completamente a tu gusto.",
+        "Arte decorativo circular para pared con la silueta detallada de Monkey D. Luffy (One Piece) en negro mate. Ultraliviano y fácil de instalar con cinta doble faz o clavo pequeño; le da un toque único a cualquier habitación o setup gamer.",
       price_cop: 15000,
-      category_id: "cat-llaveros",
-      category_name: "Llaveros",
-      image_url: "assets/demo/llavero-placa-nfc.svg",
+      category_id: "cat-decoracion",
+      category_name: "Decoración",
+      badge: "Anime",
+      image_url: "productos/Luffy pared/portada.jpeg",
+      gallery: [
+        "productos/Luffy pared/portada.jpeg",
+        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (1).jpeg",
+        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (2).jpeg",
+        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (3).jpeg",
+        "productos/Luffy pared/Gemini_Generated_Image_qp75a4qp75a4qp75 (4).jpeg"
+      ],
       image_path: null,
       active: true,
-      created_at: "2026-02-08T15:00:00Z"
+      featured_order: 4,
+      created_at: "2026-03-10T14:45:00Z"
+    },
+    {
+      id: "prod-oso-polar",
+      name: "Oso Polar Efecto Tejido 3D",
+      description:
+        "Tierna figura de oso polar blanco impresa en 3D con textura hiperdetallada estilo amigurumi/tejido y ojos y nariz negros en contraste. Resistente, liviana y perfecta para decorar repisas, escritorios o regalar.",
+      price_cop: 15000,
+      category_id: "cat-figuras",
+      category_name: "Figuras",
+      badge: "Efecto tejido",
+      image_url: "productos/Oso polar/portada.jpeg",
+      gallery: [
+        "productos/Oso polar/portada.jpeg",
+        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (1).jpeg",
+        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (2).jpeg",
+        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (3).jpeg",
+        "productos/Oso polar/Gemini_Generated_Image_und3e8und3e8und3 (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 5,
+      created_at: "2026-03-10T14:40:00Z"
+    },
+    {
+      id: "prod-ajolote",
+      name: "Ajolote con Corazón Multicolor",
+      description:
+        "Adorable figura de ajolote sosteniendo un corazón rojo, impresa en 3D multicolor de alta precisión (cuerpo verde, branquias azules y ojos negros). Un detalle tierno y original para regalar o coleccionar.",
+      price_cop: 11000,
+      category_id: "cat-figuras",
+      category_name: "Figuras",
+      badge: "Multicolor",
+      image_url: "productos/Ajolote/portada.jpeg",
+      gallery: [
+        "productos/Ajolote/portada.jpeg",
+        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (1).jpeg",
+        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (2).jpeg",
+        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (3).jpeg",
+        "productos/Ajolote/Gemini_Generated_Image_3mfpoc3mfpoc3mfp (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 6,
+      created_at: "2026-03-10T14:35:00Z"
+    },
+    {
+      id: "prod-conejo",
+      name: "Conejo Efecto Tejido 3D",
+      description:
+        "Figura de conejito gris con orejas caídas, textura tipo crochet/tejido impresa en 3D, ojitos negros brillantes y naricita rosada. Acabado único que combina la calidez del tejido con la durabilidad del PLA.",
+      price_cop: 11000,
+      category_id: "cat-figuras",
+      category_name: "Figuras",
+      badge: "Efecto tejido",
+      image_url: "productos/Conejo/portada.jpeg",
+      gallery: [
+        "productos/Conejo/portada.jpeg",
+        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (1).jpeg",
+        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (2).jpeg",
+        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (3).jpeg",
+        "productos/Conejo/Gemini_Generated_Image_ve4pb5ve4pb5ve4p (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 7,
+      created_at: "2026-03-10T14:30:00Z"
+    },
+    {
+      id: "prod-hongo-clicker",
+      name: "Hongo Clicker Llavero",
+      description:
+        "Llavero fidget clicker inspirado en el clásico hongo gamer rojo y blanco con ojitos negros. Incluye switch mecánico táctil en su interior y cadena con argolla metálica resistente para llevarlo en tus llaves o morral.",
+      price_cop: 11000,
+      category_id: "cat-clickers",
+      category_name: "Clickers",
+      badge: "Llavero clicker",
+      image_url: "productos/Hongo clicker/portada.jpeg",
+      gallery: [
+        "productos/Hongo clicker/portada.jpeg",
+        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (1).jpeg",
+        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (2).jpeg",
+        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (3).jpeg",
+        "productos/Hongo clicker/Gemini_Generated_Image_wr7cpdwr7cpdwr7c (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 8,
+      created_at: "2026-03-10T14:25:00Z"
+    },
+    {
+      id: "prod-tecla-gengar",
+      name: "Tecla Gengar (Keycap Mecánico)",
+      description:
+        "Keycap artesanal de Gengar impreso en 3D multicolor (morado, ojos rojos y sonrisa blanca) compatible con teclados mecánicos con switches tipo MX. Dale personalidad única a tu tecla Escape o tu setup gamer.",
+      price_cop: 10000,
+      category_id: "cat-accesorios",
+      category_name: "Accesorios",
+      badge: "Setup gamer",
+      image_url: "productos/Tecla Gengar/portada.jpeg",
+      gallery: [
+        "productos/Tecla Gengar/portada.jpeg",
+        "productos/Tecla Gengar/Gemini_Generated_Image_xhuc40xhuc40xhuc.jpeg",
+        "productos/Tecla Gengar/Gemini_Generated_Image_xhuc40xhuc40xhuc (1).jpeg",
+        "productos/Tecla Gengar/Gemini_Generated_Image_xhuc40xhuc40xhuc (2).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 9,
+      created_at: "2026-03-10T14:20:00Z"
+    },
+    {
+      id: "prod-cactus-clicker",
+      name: "Cactus Clicker Antiestrés",
+      description:
+        "Mini cactus verde en maceta negra con mecanismo clicker mecánico en su interior. Presiona el cactus para disfrutar un clic relajante mientras trabajas o estudias, y decora tu escritorio al mismo tiempo.",
+      price_cop: 8000,
+      category_id: "cat-clickers",
+      category_name: "Clickers",
+      badge: "Click táctil",
+      image_url: "productos/Captus clicker/portada.jpeg",
+      gallery: [
+        "productos/Captus clicker/portada.jpeg",
+        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (1).jpeg",
+        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (2).jpeg",
+        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (3).jpeg",
+        "productos/Captus clicker/Gemini_Generated_Image_jpbiuzjpbiuzjpbi (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 10,
+      created_at: "2026-03-10T14:15:00Z"
+    },
+    {
+      id: "prod-llavero-iloveyou",
+      name: 'Llavero "I Love You" Multicolor',
+      description:
+        "Llavero en relieve multicolor con base morada, letras crema y corazón rosado. Liviano, resistente y pensado como detalle especial para parejas, aniversarios o fechas especiales. También disponible en otros colores bajo pedido.",
+      price_cop: 8000,
+      category_id: "cat-llaveros",
+      category_name: "Llaveros",
+      badge: "Regalo",
+      image_url: "productos/Llavero i love you/portada.jpeg",
+      gallery: [
+        "productos/Llavero i love you/portada.jpeg",
+        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (1).jpeg",
+        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (2).jpeg",
+        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (3).jpeg",
+        "productos/Llavero i love you/Gemini_Generated_Image_197ttp197ttp197t (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 11,
+      created_at: "2026-03-10T14:10:00Z"
+    },
+    {
+      id: "prod-eevee",
+      name: "Mini Figura Eevee Multicolor",
+      description:
+        "Mini figura coleccionable de Eevee impresa en 3D multicolor (café, cuello y punta de cola crema, orejas y ojos con brillo). Compacta y llena de detalle, ideal para fans de Pokémon y escritorios.",
+      price_cop: 7000,
+      category_id: "cat-figuras",
+      category_name: "Figuras",
+      badge: "Multicolor",
+      image_url: "productos/Eevee/portada.jpeg",
+      gallery: [
+        "productos/Eevee/portada.jpeg",
+        "productos/Eevee/Gemini_Generated_Image_26ew9p26ew9p26ew (1).jpeg",
+        "productos/Eevee/Gemini_Generated_Image_26ew9p26ew9p26ew (2).jpeg",
+        "productos/Eevee/Gemini_Generated_Image_26ew9p26ew9p26ew (3).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 12,
+      created_at: "2026-03-10T14:05:00Z"
+    },
+    {
+      id: "prod-cerdito",
+      name: "Llavero Cerdito Efecto Tejido",
+      description:
+        "Llavero de cerdito rosado impreso en 3D con textura estilo amigurumi/tejido, ojitos negros y cadena con argolla metálica. Súper tierno, liviano y resistente para tus llaves, bolso o morral.",
+      price_cop: 7000,
+      category_id: "cat-llaveros",
+      category_name: "Llaveros",
+      badge: "Efecto tejido",
+      image_url: "productos/Cerdito/portada.jpeg",
+      gallery: [
+        "productos/Cerdito/portada.jpeg",
+        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (1).jpeg",
+        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (2).jpeg",
+        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (3).jpeg",
+        "productos/Cerdito/Gemini_Generated_Image_iadfp0iadfp0iadf (4).jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 13,
+      created_at: "2026-03-10T14:00:00Z"
     }
   ];
 
-  const DEFAULT_IDEAS = [
-    {
-      id: "idea-demo-1",
-      client_name: "Camila Rodríguez",
-      contact: "312 456 7890",
-      description:
-        "Quisiera un soporte para control de PS5 con el nombre 'CAMI' en relieve en la base y detalles en azul neón y blanco.",
-      approx_size: "18 cm de alto",
-      colors: "Negro mate, azul neón y blanco",
-      is_multicolor: true,
-      file_url: null,
-      file_path: null,
-      file_name: "referencia-soporte-ps5.png",
-      status: "nueva",
-      created_at: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString()
-    },
-    {
-      id: "idea-demo-2",
-      client_name: "Andrés Felipe Gómez",
-      contact: "andres.gomez@ejemplo.co",
-      description:
-        "Necesito imprimir 15 llaveros con el logo de mi barbería en Bogotá para entregar a clientes VIP.",
-      approx_size: "5.5 cm x 3.5 cm",
-      colors: "Negro y dorado / azul",
-      is_multicolor: true,
-      file_url: null,
-      file_path: null,
-      file_name: "logo-barberia.pdf",
-      status: "cotizada",
-      created_at: new Date(Date.now() - 1000 * 60 * 60 * 28).toISOString()
-    }
-  ];
+  const DEFAULT_IDEAS = [];
 
   // Determinar si Supabase está configurado
   const isLiveMode = Boolean(
@@ -261,17 +412,35 @@
     }
   }
 
-  // Enriquecer productos con nombre de categoría
-  function attachCategoryNames(products, categories) {
+  function resolveAssetUrl(url) {
+    if (!url) return "assets/logo.jpeg";
+    if (/^(https?:|data:|blob:)/i.test(url)) return url;
+    return encodeURI(url);
+  }
+
+  // Enriquecer productos con nombre de categoría y galería normalizada
+  function normalizeProducts(products, categories) {
     const map = new Map(categories.map((c) => [c.id, c.name]));
-    return products.map((p) => ({
-      ...p,
-      category_name:
-        (p.categories && p.categories.name) ||
-        map.get(p.category_id) ||
-        p.category_name ||
-        "Sin categoría"
-    }));
+    return products.map((p) => {
+      const primary = p.image_url || "assets/logo.jpeg";
+      const rawGallery =
+        Array.isArray(p.gallery) && p.gallery.length > 0
+          ? p.gallery
+          : Array.isArray(p.gallery_urls) && p.gallery_urls.length > 0
+          ? p.gallery_urls
+          : [primary];
+
+      return {
+        ...p,
+        image_url: primary,
+        gallery: rawGallery,
+        category_name:
+          (p.categories && p.categories.name) ||
+          map.get(p.category_id) ||
+          p.category_name ||
+          "Sin categoría"
+      };
+    });
   }
 
   // =========================================================================
@@ -284,6 +453,7 @@
     formatCOP,
     formatDate,
     buildWhatsAppUrl,
+    resolveAssetUrl,
     slugify,
 
     // ---- AUTENTICACIÓN ----
@@ -293,8 +463,8 @@
         if (error) throw error;
         return data.session;
       }
-      const demo = localStorage.getItem(STORAGE_KEYS.DEMO_ADMIN);
-      return demo ? JSON.parse(demo) : null;
+      const localSession = localStorage.getItem(STORAGE_KEYS.LOCAL_ADMIN);
+      return localSession ? JSON.parse(localSession) : null;
     },
 
     async signIn(email, password) {
@@ -307,10 +477,10 @@
         return data.session;
       }
       const session = {
-        user: { email: email ? email.trim() : "admin@julifor3d.demo" },
-        isDemo: true
+        user: { email: email ? email.trim() : "admin@julifor3d.web.app" },
+        isLocal: true
       };
-      localStorage.setItem(STORAGE_KEYS.DEMO_ADMIN, JSON.stringify(session));
+      localStorage.setItem(STORAGE_KEYS.LOCAL_ADMIN, JSON.stringify(session));
       return session;
     },
 
@@ -320,7 +490,7 @@
         if (error) throw error;
         return;
       }
-      localStorage.removeItem(STORAGE_KEYS.DEMO_ADMIN);
+      localStorage.removeItem(STORAGE_KEYS.LOCAL_ADMIN);
     },
 
     onAuthStateChange(callback) {
@@ -386,7 +556,6 @@
       );
       writeLocal(STORAGE_KEYS.CATEGORIES, categories);
 
-      // Desasociar categoría de productos demo que la usaban
       const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS).map((p) =>
         p.category_id === id ? { ...p, category_id: null, category_name: "Sin categoría" } : p
       );
@@ -404,14 +573,14 @@
           .order("created_at", { ascending: false });
         if (error) throw error;
         const categories = await this.getCategories();
-        return attachCategoryNames(data || [], categories);
+        return normalizeProducts(data || [], categories);
       }
 
       const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
       const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS).filter(
         (p) => p.active !== false
       );
-      return attachCategoryNames(products, categories);
+      return normalizeProducts(products, categories);
     },
 
     async getAllProducts() {
@@ -422,12 +591,12 @@
           .order("created_at", { ascending: false });
         if (error) throw error;
         const categories = await this.getCategories();
-        return attachCategoryNames(data || [], categories);
+        return normalizeProducts(data || [], categories);
       }
 
       const categories = readLocal(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
       const products = readLocal(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
-      return attachCategoryNames(products, categories);
+      return normalizeProducts(products, categories);
     },
 
     async uploadProductImage(file) {
@@ -450,20 +619,19 @@
         };
       }
 
-      // En modo demo guardamos Data URL si el archivo es razonable (< 2 MB)
       if (file.size > 2 * 1024 * 1024) {
-        throw new Error("En modo demo la imagen debe pesar menos de 2 MB.");
+        throw new Error("En modo local la imagen debe pesar menos de 2 MB.");
       }
       const dataUrl = await fileToDataUrl(file);
       return {
         image_url: dataUrl,
-        image_path: `demo/${file.name}`
+        image_path: `local/${file.name}`
       };
     },
 
     async createProduct(payload, imageFile) {
       let imageInfo = {
-        image_url: payload.image_url || "assets/demo/llavero-cubo-jf.svg",
+        image_url: payload.image_url || "assets/logo.jpeg",
         image_path: payload.image_path || null
       };
 
@@ -496,6 +664,7 @@
       const cat = categories.find((c) => c.id === record.category_id);
       const created = {
         ...record,
+        gallery: [record.image_url],
         id: generateId("prod"),
         category_name: cat ? cat.name : "Sin categoría",
         created_at: new Date().toISOString()
@@ -506,7 +675,7 @@
     },
 
     async updateProduct(id, payload, imageFile) {
-      let updates = {
+      const updates = {
         name: String(payload.name || "").trim(),
         description: String(payload.description || "").trim(),
         price_cop: Math.max(0, parseInt(payload.price_cop, 10) || 0),
@@ -537,9 +706,13 @@
 
       const updatedList = products.map((p) => {
         if (p.id !== id) return p;
+        const nextGallery = updates.image_url
+          ? [updates.image_url, ...(Array.isArray(p.gallery) ? p.gallery.slice(1) : [])]
+          : p.gallery;
         return {
           ...p,
           ...updates,
+          gallery: nextGallery,
           category_name: cat ? cat.name : "Sin categoría",
           updated_at: new Date().toISOString()
         };
@@ -609,7 +782,6 @@
             file_name: file.name
           };
         } else {
-          // Simulación offline: si es imagen pequeña guardamos vista previa local
           let previewUrl = null;
           if (file.type && file.type.startsWith("image/") && file.size <= 1.5 * 1024 * 1024) {
             try {
@@ -640,14 +812,12 @@
       };
 
       if (isLiveMode) {
-        // No pedimos .select() porque el visitante anónimo solo tiene permiso INSERT por RLS
         const { error } = await supabaseClient.from("ideas").insert([record]);
         if (error) throw error;
-        return { ...record, demo: false };
+        return { ...record, live: true };
       }
 
-      // Simular latencia ligera de red para una UX natural
-      await new Promise((r) => setTimeout(r, 450));
+      await new Promise((r) => setTimeout(r, 320));
       const ideas = readLocal(STORAGE_KEYS.IDEAS, DEFAULT_IDEAS);
       const created = {
         ...record,
@@ -656,7 +826,7 @@
       };
       ideas.unshift(created);
       writeLocal(STORAGE_KEYS.IDEAS, ideas);
-      return { ...created, demo: true };
+      return { ...created, live: false };
     },
 
     async getIdeas() {

@@ -32,6 +32,7 @@ create table if not exists public.products (
   price_cop integer not null check (price_cop >= 0),
   category_id uuid references public.categories(id) on delete set null,
   image_url text,
+  gallery_urls text[] not null default '{}',
   image_path text,
   active boolean not null default true,
   created_at timestamptz not null default now(),
@@ -90,9 +91,10 @@ create trigger set_ideas_updated_at
 insert into public.categories (name, slug)
 values
   ('Figuras', 'figuras'),
+  ('Clickers', 'clickers'),
+  ('Llaveros', 'llaveros'),
   ('Decoración', 'decoracion'),
-  ('Soportes y hogar', 'soportes-y-hogar'),
-  ('Llaveros', 'llaveros')
+  ('Accesorios', 'accesorios')
 on conflict (name) do nothing;
 
 -- -------------------------------------------------------------------------

@@ -190,7 +190,7 @@
     els.adminProductsGrid.innerHTML = state.products
       .map((prod) => {
         const isActive = prod.active !== false;
-        const imgSrc = prod.image_url || "assets/demo/llavero-cubo-jf.svg";
+        const imgSrc = DS.resolveAssetUrl(prod.image_url);
         return `
           <article class="neon-card admin-product-card ${isActive ? "" : "is-hidden"}">
             <div class="admin-product-media">
@@ -288,7 +288,7 @@
       populateCategorySelect(product.category_id || "");
 
       if (product.image_url) {
-        els.prodImagePreview.src = product.image_url;
+        els.prodImagePreview.src = DS.resolveAssetUrl(product.image_url);
         els.prodImagePreviewBox.classList.remove("hidden");
       } else {
         els.prodImagePreviewBox.classList.add("hidden");

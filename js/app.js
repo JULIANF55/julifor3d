@@ -10,22 +10,30 @@
     products: [],
     selectedCategory: "all",
     searchQuery: "",
-    selectedFile: null
+    sortBy: "featured",
+    selectedFile: null,
+    modalGallery: [],
+    modalIndex: 0
   };
 
   // Referencias del DOM
   const els = {
-    demoBanner: document.getElementById("demoBanner"),
     navToggle: document.getElementById("navToggle"),
     navLinks: document.getElementById("navLinks"),
     catalogSearch: document.getElementById("catalogSearch"),
+    catalogSort: document.getElementById("catalogSort"),
+    catalogCount: document.getElementById("catalogCount"),
     categoryFilters: document.getElementById("categoryFilters"),
     catalogGrid: document.getElementById("catalogGrid"),
 
-    // Modal producto
+    // Modal producto y galería
     productModal: document.getElementById("productModal"),
     modalCloseBtn: document.getElementById("modalCloseBtn"),
     modalProductImg: document.getElementById("modalProductImg"),
+    galleryPrevBtn: document.getElementById("galleryPrevBtn"),
+    galleryNextBtn: document.getElementById("galleryNextBtn"),
+    galleryCounter: document.getElementById("galleryCounter"),
+    modalThumbs: document.getElementById("modalThumbs"),
     modalProductCat: document.getElementById("modalProductCat"),
     modalProductTitle: document.getElementById("modalProductTitle"),
     modalProductPrice: document.getElementById("modalProductPrice"),
@@ -63,13 +71,13 @@
     els.toastContainer.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = "0";
-      toast.style.transform = "translateX(20px)";
+      toast.style.transform = "translateX(-16px)";
       toast.style.transition = "all 0.25s ease";
       setTimeout(() => toast.remove(), 260);
     }, 3600);
   }
 
-  // ---- Navbar móvil ----
+  // ---- Navbar móvil + active link al hacer scroll ----
   function initNavbar() {
     if (!els.navToggle || !els.navLinks) return;
 
@@ -78,12 +86,56 @@
       els.navToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    els.navLinks.querySelectorAll("a").forEach((link) => {
+    const links = Array.from(els.navLinks.querySelectorAll("a"));
+    links.forEach((link) => {
       link.addEventListener("click", () => {
         els.navLinks.classList.remove("open");
         els.navToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    const sections = links
+      .map((l) => document.querySelector(l.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && sections.length) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = `#${entry.target.id}`;
+            links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === id));
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((sec) => navObserver.observe(sec));
+    }
+  }
+
+  // ---- Animaciones de aparición suave ----
+  function initRevealAnimations() {
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+
+    items.forEach((el) => observer.observe(el));
   }
 
   // ---- Catálogo ----
@@ -99,19 +151,30 @@
       renderCatalog();
     } catch (err) {
       console.error("Error cargando catálogo:", err);
+      if (els.catalogCount) els.catalogCount.textContent = "Error al cargar el catálogo";
       els.catalogGrid.innerHTML = `
         <div class="catalog-empty">
           <h3>No pudimos cargar el catálogo</h3>
-          <p>Verifica tu conexión o configuración de Supabase e intenta recargar la página.</p>
+          <p>Verifica tu conexión e intenta recargar la página.</p>
         </div>
       `;
     }
   }
 
   function renderCategoryFilters() {
+    const countByCat = new Map();
+    state.products.forEach((p) => {
+      const cid = p.category_id || "none";
+      countByCat.set(cid, (countByCat.get(cid) || 0) + 1);
+    });
+
     const buttons = [
-      { id: "all", name: "Todos" },
-      ...state.categories.map((c) => ({ id: c.id, name: c.name }))
+      { id: "all", name: "Todos", count: state.products.length },
+      ...state.categories.map((c) => ({
+        id: c.id,
+        name: c.name,
+        count: countByCat.get(c.id) || 0
+      }))
     ];
 
     els.categoryFilters.innerHTML = buttons
@@ -122,7 +185,7 @@
             class="filter-pill ${state.selectedCategory === cat.id ? "active" : ""}"
             data-category="${escapeHtml(cat.id)}"
           >
-            ${escapeHtml(cat.name)}
+            ${escapeHtml(cat.name)} <span style="opacity:0.75;font-weight:500;">(${cat.count})</span>
           </button>
         `
       )
@@ -137,20 +200,45 @@
     });
   }
 
+  function sortProducts(list) {
+    const copy = [...list];
+    if (state.sortBy === "price-asc") {
+      copy.sort((a, b) => (a.price_cop || 0) - (b.price_cop || 0));
+    } else if (state.sortBy === "price-desc") {
+      copy.sort((a, b) => (b.price_cop || 0) - (a.price_cop || 0));
+    } else if (state.sortBy === "name-asc") {
+      copy.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "es"));
+    } else {
+      copy.sort((a, b) => (a.featured_order || 999) - (b.featured_order || 999));
+    }
+    return copy;
+  }
+
   function renderCatalog() {
     const q = state.searchQuery.trim().toLowerCase();
 
-    const filtered = state.products.filter((prod) => {
-      const matchesCat =
-        state.selectedCategory === "all" ||
-        prod.category_id === state.selectedCategory;
-      const matchesText =
-        !q ||
-        (prod.name || "").toLowerCase().includes(q) ||
-        (prod.description || "").toLowerCase().includes(q) ||
-        (prod.category_name || "").toLowerCase().includes(q);
-      return matchesCat && matchesText;
-    });
+    const filtered = sortProducts(
+      state.products.filter((prod) => {
+        const matchesCat =
+          state.selectedCategory === "all" ||
+          prod.category_id === state.selectedCategory;
+        const matchesText =
+          !q ||
+          (prod.name || "").toLowerCase().includes(q) ||
+          (prod.description || "").toLowerCase().includes(q) ||
+          (prod.category_name || "").toLowerCase().includes(q) ||
+          (prod.badge || "").toLowerCase().includes(q);
+        return matchesCat && matchesText;
+      })
+    );
+
+    if (els.catalogCount) {
+      const total = state.products.length;
+      els.catalogCount.innerHTML =
+        filtered.length === total
+          ? `Mostrando <strong>${total}</strong> productos disponibles`
+          : `Mostrando <strong>${filtered.length}</strong> de ${total} productos`;
+    }
 
     if (filtered.length === 0) {
       els.catalogGrid.innerHTML = `
@@ -164,7 +252,8 @@
 
     els.catalogGrid.innerHTML = filtered
       .map((prod) => {
-        const imgSrc = prod.image_url || "assets/demo/llavero-cubo-jf.svg";
+        const imgSrc = DS.resolveAssetUrl(prod.image_url);
+        const photoCount = Array.isArray(prod.gallery) ? prod.gallery.length : 1;
         return `
           <article class="neon-card product-card" tabindex="0" role="button" data-product-id="${escapeHtml(prod.id)}" aria-label="Ver detalles de ${escapeHtml(prod.name)}">
             <div class="product-thumb-wrap">
@@ -173,14 +262,28 @@
                 alt="${escapeHtml(prod.name)}"
                 class="product-thumb"
                 loading="lazy"
+                decoding="async"
               />
               <span class="product-category-badge">${escapeHtml(prod.category_name)}</span>
+              ${
+                photoCount > 1
+                  ? `<span class="product-photo-count" aria-label="${photoCount} fotos">
+                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                         <rect x="3" y="5" width="18" height="14" rx="2" />
+                         <circle cx="8.5" cy="10.5" r="1.5" />
+                         <polyline points="21 15 16 10 5 19" />
+                       </svg>
+                       ${photoCount} fotos
+                     </span>`
+                  : ""
+              }
             </div>
             <div class="product-body">
+              ${prod.badge ? `<span class="product-feature-tag">✦ ${escapeHtml(prod.badge)}</span>` : ""}
               <h3 class="product-name">${escapeHtml(prod.name)}</h3>
               <div class="product-footer">
                 <span class="product-price">${escapeHtml(DS.formatCOP(prod.price_cop))}</span>
-                <span class="product-more">Ver detalle →</span>
+                <span class="product-more">Ver fotos →</span>
               </div>
             </div>
           </article>
@@ -203,18 +306,83 @@
     });
   }
 
-  // ---- Modal de producto ----
+  // ---- Modal de producto con galería interactiva ----
+  function renderModalGallerySlide(index) {
+    const total = state.modalGallery.length;
+    if (!total) return;
+
+    state.modalIndex = ((index % total) + total) % total;
+    const currentUrl = state.modalGallery[state.modalIndex];
+
+    els.modalProductImg.style.opacity = "0.35";
+    els.modalProductImg.src = currentUrl;
+    requestAnimationFrame(() => {
+      els.modalProductImg.style.opacity = "1";
+    });
+
+    if (els.galleryCounter) {
+      els.galleryCounter.textContent = `${state.modalIndex + 1} / ${total}`;
+    }
+
+    if (els.modalThumbs) {
+      els.modalThumbs.querySelectorAll(".modal-thumb-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === state.modalIndex);
+        if (idx === state.modalIndex) {
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+    }
+  }
+
   function openProductModal(product) {
     const priceText = DS.formatCOP(product.price_cop);
-    const imgSrc = product.image_url || "assets/demo/llavero-cubo-jf.svg";
+    const rawGallery =
+      Array.isArray(product.gallery) && product.gallery.length > 0
+        ? product.gallery
+        : [product.image_url];
 
-    els.modalProductImg.src = imgSrc;
+    state.modalGallery = rawGallery.map((url) => DS.resolveAssetUrl(url));
+    state.modalIndex = 0;
+
     els.modalProductImg.alt = product.name || "Producto JuliFor3D";
     els.modalProductCat.textContent = product.category_name || "Catálogo";
     els.modalProductTitle.textContent = product.name || "";
     els.modalProductPrice.textContent = priceText;
     els.modalProductDesc.textContent =
       product.description || "Producto fabricado con impresión 3D de alta precisión en Bogotá.";
+
+    const hasMultiple = state.modalGallery.length > 1;
+    els.galleryPrevBtn.classList.toggle("hidden", !hasMultiple);
+    els.galleryNextBtn.classList.toggle("hidden", !hasMultiple);
+    els.galleryCounter.classList.toggle("hidden", !hasMultiple);
+    els.modalThumbs.classList.toggle("hidden", !hasMultiple);
+
+    if (hasMultiple) {
+      els.modalThumbs.innerHTML = state.modalGallery
+        .map(
+          (url, idx) => `
+            <button
+              type="button"
+              class="modal-thumb-btn ${idx === 0 ? "active" : ""}"
+              data-thumb-index="${idx}"
+              aria-label="Ver foto ${idx + 1} de ${escapeHtml(product.name)}"
+            >
+              <img src="${escapeHtml(url)}" alt="Miniatura ${idx + 1}" loading="lazy" />
+            </button>
+          `
+        )
+        .join("");
+
+      els.modalThumbs.querySelectorAll(".modal-thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderModalGallerySlide(Number(btn.dataset.thumbIndex));
+        });
+      });
+    } else {
+      els.modalThumbs.innerHTML = "";
+    }
+
+    renderModalGallerySlide(0);
 
     const waMessage = `Hola JuliFor3D! Me interesa pedir el producto "${product.name}" (${priceText}). ¿Cómo coordinamos el pedido en Bogotá?`;
     els.modalWhatsappBtn.href = DS.buildWhatsAppUrl(waMessage);
@@ -236,9 +404,46 @@
     els.productModal.addEventListener("click", (e) => {
       if (e.target === els.productModal) closeProductModal();
     });
+
+    els.galleryPrevBtn.addEventListener("click", () =>
+      renderModalGallerySlide(state.modalIndex - 1)
+    );
+    els.galleryNextBtn.addEventListener("click", () =>
+      renderModalGallerySlide(state.modalIndex + 1)
+    );
+
+    // Soporte swipe táctil en celular para cambiar de foto
+    let touchStartX = 0;
+    const stage = els.modalProductImg.parentElement;
+    if (stage) {
+      stage.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        },
+        { passive: true }
+      );
+      stage.addEventListener(
+        "touchend",
+        (e) => {
+          if (state.modalGallery.length <= 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            renderModalGallerySlide(state.modalIndex + (dx < 0 ? 1 : -1));
+          }
+        },
+        { passive: true }
+      );
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && els.productModal.classList.contains("open")) {
+      if (!els.productModal.classList.contains("open")) return;
+      if (e.key === "Escape") {
         closeProductModal();
+      } else if (e.key === "ArrowLeft" && state.modalGallery.length > 1) {
+        renderModalGallerySlide(state.modalIndex - 1);
+      } else if (e.key === "ArrowRight" && state.modalGallery.length > 1) {
+        renderModalGallerySlide(state.modalIndex + 1);
       }
     });
   }
@@ -333,6 +538,7 @@
       const approx_size = String(fd.get("approx_size") || "").trim();
       const colors = String(fd.get("colors") || "").trim();
       const is_multicolor = Boolean(document.getElementById("ideaMulticolor").checked);
+      const fileName = state.selectedFile ? state.selectedFile.name : "";
 
       if (!client_name || !contact || !description) {
         showFormFeedback(
@@ -343,7 +549,7 @@
       }
 
       els.ideaSubmitBtn.disabled = true;
-      els.ideaSubmitBtn.textContent = "Enviando tu idea...";
+      els.ideaSubmitBtn.textContent = "Preparando tu solicitud...";
 
       try {
         const result = await DS.submitIdea(
@@ -358,24 +564,34 @@
           state.selectedFile
         );
 
-        const waSummary = `Hola JuliFor3D! Acabo de enviar mi idea en la web.\nNombre: ${client_name}\nIdea: ${description}\nTamaño: ${approx_size || "Por definir"}\nColores: ${colors || "Por definir"} (${is_multicolor ? "Multicolor" : "Un color"})`;
-        const waLink = DS.buildWhatsAppUrl(waSummary);
+        const waLines = [
+          "Hola JuliFor3D! Quiero cotizar esta idea 3D:",
+          `• Nombre: ${client_name}`,
+          `• Contacto: ${contact}`,
+          `• Idea: ${description}`,
+          `• Tamaño aproximado: ${approx_size || "Por definir"}`,
+          `• Colores: ${colors || "Por definir"} (${is_multicolor ? "Multicolor" : "Un color"})`
+        ];
+        if (fileName) {
+          waLines.push(`• Archivo de referencia: ${fileName} (te lo envío por aquí)`);
+        }
+        const waLink = DS.buildWhatsAppUrl(waLines.join("\n"));
 
-        const modeNote = result.demo
-          ? "<br><small style='opacity:0.85;'>(Modo demostración: solicitud guardada localmente para pruebas; también puedes revisarla en admin.html.)</small>"
-          : "";
+        const headline = result.live
+          ? `<strong>¡Recibimos tu idea, ${escapeHtml(client_name)}!</strong> Pronto te contactaremos para cotizar tu proyecto.`
+          : `<strong>¡Tu solicitud está lista, ${escapeHtml(client_name)}!</strong> Haz clic abajo para enviárnosla directamente por WhatsApp y recibir tu cotización rápida${fileName ? " (recuerda adjuntar tu archivo en el chat)" : ""}.`;
 
         showFormFeedback(
-          `<strong>¡Recibimos tu idea, ${escapeHtml(client_name)}!</strong> Pronto te contactaremos para cotizar tu proyecto.${modeNote}
+          `${headline}
            <div style="margin-top:12px;">
              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
-               Adelantar charla por WhatsApp
+               ${result.live ? "Adelantar charla por WhatsApp" : "Enviar solicitud por WhatsApp"}
              </a>
            </div>`,
           "success"
         );
 
-        showToast("¡Idea enviada correctamente!", "success");
+        showToast("¡Solicitud lista para cotizar!", "success");
         els.ideaForm.reset();
         setSelectedFile(null);
       } catch (err) {
@@ -393,17 +609,21 @@
 
   // ---- Inicialización ----
   function init() {
-    if (!DS.isLiveMode && els.demoBanner) {
-      els.demoBanner.classList.remove("hidden");
-    }
-
     initNavbar();
+    initRevealAnimations();
     initModal();
     initIdeaForm();
 
     if (els.catalogSearch) {
       els.catalogSearch.addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
+        renderCatalog();
+      });
+    }
+
+    if (els.catalogSort) {
+      els.catalogSort.addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
         renderCatalog();
       });
     }
