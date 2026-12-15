@@ -393,7 +393,7 @@
   }
 
   function buildWhatsAppUrl(message) {
-    const phone = cfg.WHATSAPP_NUMBER || "573007709585";
+    const phone = cfg.WHATSAPP_NUMBER || "573506574615";
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   }
 

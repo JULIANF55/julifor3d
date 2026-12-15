@@ -18,10 +18,10 @@ window.JULIFOR_CONFIG = {
 
   // Datos de contacto y marca
   BRAND_NAME: "JuliFor3D",
-  WHATSAPP_NUMBER: "573007709585",
-  WHATSAPP_DISPLAY: "300 770 9585",
-  INSTAGRAM_URL: "https://www.instagram.com/julifor3d?bqrl=MXI0ZTZ4dXY5YWluYg==",
-  TIKTOK_URL: "https://www.tiktok.com/@julifor3d?_r=1&_t=ZS-9BY5hIQCOIM",
+  WHATSAPP_NUMBER: "573506574615",
+  WHATSAPP_DISPLAY: "350 657 4615",
+  INSTAGRAM_URL: "https://www.instagram.com/julifor3d?gwpx=MXI0ZTZ4dXY5YWluYg==",
+  TIKTOK_URL: "https://www.tiktok.com/@julifor3d?_r=1&_t=ZS-9CFcePsC6no",
   CITY: "Bogotá, Colombia",
 
   // Nombres de buckets de Supabase Storage
