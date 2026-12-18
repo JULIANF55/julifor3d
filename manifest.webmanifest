@@ -1,0 +1,22 @@
+{
+  "name": "JuliFor3D",
+  "short_name": "JuliFor3D",
+  "description": "Impresión 3D personalizada y multicolor en Bogotá, Colombia. Tus ideas toman forma.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "/assets/opt/logo.jpg",
+      "sizes": "256x256",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/assets/opt/logo-og.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
