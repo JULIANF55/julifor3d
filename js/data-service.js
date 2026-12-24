@@ -328,10 +328,10 @@
     },
     {
       id: "prod-zoro-minifunko",
-      name: "MiniFunko Roronoa Zoro Multicolor",
+      name: "MiniFunko Roronoa Zoro (7 cm)",
       description:
-        "Figura coleccionable estilo MiniFunko de Roronoa Zoro (One Piece) con sus tres katanas y base negra de exhibición, impresa en 3D multicolor en PLA. Ideal para repisas, escritorios y fans del anime.",
-      price_cop: null,
+        "Figura coleccionable estilo MiniFunko de Roronoa Zoro (One Piece) de 7 cm con sus tres katanas y base negra de exhibición, impresa en 3D multicolor en PLA. Ideal para repisas, escritorios y fans del anime.",
+      price_cop: 20000,
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Anime",
@@ -350,10 +350,10 @@
     },
     {
       id: "prod-cuadro-one-piece",
-      name: "Cuadro 3D One Piece en Relieve",
+      name: "Cuadro 3D One Piece (15 cm)",
       description:
-        "Cuadro decorativo 3D en relieve multicolor con calavera pirata y tipografía de One Piece en tonos rojo, amarillo y negro texturizado. Liviano y listo para colgar en habitación o setup.",
-      price_cop: null,
+        "Cuadro decorativo 3D en relieve multicolor de 15 cm con calavera pirata y tipografía de One Piece en tonos rojo, amarillo y negro texturizado. Liviano y listo para colgar en habitación o setup.",
+      price_cop: 15000,
       category_id: "cat-decoracion",
       category_name: "Decoración",
       badge: "Cuadro 3D",
@@ -372,21 +372,21 @@
     },
     {
       id: "prod-joker-capas",
-      name: "Cuadro 3D Joker en Capas",
+      name: "Cuadro 3D Joker en Capas (10 cm)",
       description:
-        "Cuadro multicapa en relieve 3D del Joker impreso en varios colores (azul, amarillo, verde, blanco, rojo y morado) con efecto de profundidad. Personalizable en tamaño y combinación de colores.",
-      price_cop: null,
+        "Cuadro multicapa en relieve 3D del Joker de 10 cm impreso en varios colores (azul, amarillo, verde, blanco, rojo y morado) con efecto de profundidad. Personalizable en tamaño y combinación de colores.",
+      price_cop: 30000,
       category_id: "cat-decoracion",
       category_name: "Decoración",
       badge: "Multicapa",
-      image_url: ".agents/materiales/Joker capas/joker_capas_01.jpeg?v=20261224-3",
+      image_url: ".agents/materiales/Joker capas/joker_capas_01.jpeg?v=20261224-4",
       gallery: [
-        ".agents/materiales/Joker capas/joker_capas_01.jpeg?v=20261224-3",
-        ".agents/materiales/Joker capas/joker_capas_05.jpeg?v=20261224-3",
-        ".agents/materiales/Joker capas/joker_capas_02.jpeg?v=20261224-3",
-        ".agents/materiales/Joker capas/joker_capas_03.jpeg?v=20261224-3",
-        ".agents/materiales/Joker capas/joker_capas_04.jpeg?v=20261224-3",
-        ".agents/materiales/Joker capas/joker_capas_06.jpeg?v=20261224-3"
+        ".agents/materiales/Joker capas/joker_capas_01.jpeg?v=20261224-4",
+        ".agents/materiales/Joker capas/joker_capas_05.jpeg?v=20261224-4",
+        ".agents/materiales/Joker capas/joker_capas_02.jpeg?v=20261224-4",
+        ".agents/materiales/Joker capas/joker_capas_03.jpeg?v=20261224-4",
+        ".agents/materiales/Joker capas/joker_capas_04.jpeg?v=20261224-4",
+        ".agents/materiales/Joker capas/joker_capas_06.jpeg?v=20261224-4"
       ],
       image_path: null,
       active: true,
@@ -395,10 +395,10 @@
     },
     {
       id: "prod-cuadros-circulares-anime",
-      name: "Cuadros Circulares de Anime",
+      name: "Cuadros Circulares de Anime (21 cm)",
       description:
-        "Colección de cuadros circulares en silueta 3D de personajes icónicos de anime (Dragon Ball, One Piece y más). Livianos, fáciles de instalar en pared y disponibles en varios tamaños.",
-      price_cop: null,
+        "Colección de cuadros circulares de 21 cm en silueta 3D de personajes icónicos de anime (Dragon Ball, One Piece y más). Livianos, fáciles de instalar en pared y disponibles en otros tamaños.",
+      price_cop: 15000,
       category_id: "cat-decoracion",
       category_name: "Decoración",
       badge: "Decoración",
@@ -417,10 +417,10 @@
     },
     {
       id: "prod-silueta-leon",
-      name: "Silueta Geométrica de León para Pared",
+      name: "Silueta Geométrica de León (21 cm)",
       description:
-        "Decoración geométrica de león impresa en 3D con líneas limpias de alto contraste. Ultraliviana para fijar con cinta doble faz en sala, estudio o habitación; disponible en el color que elijas.",
-      price_cop: null,
+        "Decoración geométrica de león de 21 cm impresa en 3D con líneas limpias de alto contraste. Ultraliviana para fijar con cinta doble faz en sala, estudio o habitación; disponible en el color que elijas.",
+      price_cop: 15000,
       category_id: "cat-decoracion",
       category_name: "Decoración",
       badge: "Geométrico",
@@ -442,7 +442,7 @@
       name: "Cubo Infinito Sensorial 3D",
       description:
         "Cubo infinito articulado impreso de una sola pieza con textura geométrica antideslizante. Se pliega y despliega sin parar para relajar las manos mientras estudias o trabajas.",
-      price_cop: null,
+      price_cop: 12000,
       category_id: "cat-sensoriales",
       category_name: "Sensoriales",
       badge: "Antiestrés",
@@ -464,7 +464,7 @@
       name: "Mini Esfera Sensorial Articulada",
       description:
         "Esfera antiestrés con relieve táctil y mecanismo desplegable impreso en 3D. Ideal como juguete sensorial portátil para aliviar tensión y mantener las manos ocupadas.",
-      price_cop: null,
+      price_cop: 11000,
       category_id: "cat-sensoriales",
       category_name: "Sensoriales",
       badge: "Sensorial",
@@ -486,7 +486,7 @@
       name: "Mariposa Voladora Mecánica 3D",
       description:
         "Mariposa bicolor impresa en 3D con mecanismo de cuerda elástica que sale volando al soltarla o abrirla dentro de una tarjeta o caja sorpresa. Personalizable en tus colores favoritos.",
-      price_cop: null,
+      price_cop: 3000,
       category_id: "cat-sensoriales",
       category_name: "Sensoriales",
       badge: "Interactiva",
@@ -505,10 +505,10 @@
     },
     {
       id: "prod-iman-mascota",
-      name: "Imán Personalizado de Mascota",
+      name: "Imán Personalizado de Mascota (5 cm)",
       description:
-        "Imán 3D multicolor en relieve personalizado con la carita de tu mascota y el nombre o frase de tu familia. Detalle único y duradero para la nevera o superficies metálicas.",
-      price_cop: null,
+        "Imán 3D multicolor de 5 cm en relieve personalizado con la carita de tu mascota y el nombre o frase de tu familia. Detalle único y duradero para la nevera o superficies metálicas.",
+      price_cop: 7000,
       category_id: "cat-accesorios",
       category_name: "Accesorios",
       badge: "Personalizado",

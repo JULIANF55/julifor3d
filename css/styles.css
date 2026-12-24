@@ -1826,6 +1826,8 @@ textarea.form-control {
 
   .hero-content {
     gap: 14px;
+    align-items: center;
+    text-align: center;
   }
 
   .hero-title {
@@ -1834,11 +1836,36 @@ textarea.form-control {
 
   .hero-desc {
     font-size: 0.94rem;
+    margin-inline: auto;
+  }
+
+  .hero-facts {
+    text-align: center;
   }
 
   .hero-showcase {
-    max-width: 100%;
-    margin: 0;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .section-header,
+  .section-header-split {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .section-subtitle {
+    margin-inline: auto;
+  }
+
+  .contact-banner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-copy {
+    align-items: center;
   }
 
   .modal-backdrop {
