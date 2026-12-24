@@ -59,7 +59,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 1,
+      featured_order: 5,
       created_at: "2026-03-10T15:00:00Z"
     },
     {
@@ -81,7 +81,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 2,
+      featured_order: 6,
       created_at: "2026-03-10T14:55:00Z"
     },
     {
@@ -103,7 +103,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 3,
+      featured_order: 7,
       created_at: "2026-03-10T14:50:00Z"
     },
     {
@@ -125,7 +125,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 4,
+      featured_order: 8,
       created_at: "2026-03-10T14:45:00Z"
     },
     {
@@ -147,7 +147,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 5,
+      featured_order: 9,
       created_at: "2026-03-10T14:40:00Z"
     },
     {
@@ -169,7 +169,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 6,
+      featured_order: 10,
       created_at: "2026-03-10T14:35:00Z"
     },
     {
@@ -191,7 +191,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 7,
+      featured_order: 11,
       created_at: "2026-03-10T14:30:00Z"
     },
     {
@@ -213,7 +213,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 8,
+      featured_order: 12,
       created_at: "2026-03-10T14:25:00Z"
     },
     {
@@ -235,7 +235,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 9,
+      featured_order: 13,
       created_at: "2026-03-10T14:20:00Z"
     },
     {
@@ -257,7 +257,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 10,
+      featured_order: 14,
       created_at: "2026-03-10T14:15:00Z"
     },
     {
@@ -279,7 +279,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 11,
+      featured_order: 15,
       created_at: "2026-03-10T14:10:00Z"
     },
     {
@@ -301,7 +301,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 12,
+      featured_order: 16,
       created_at: "2026-03-10T14:05:00Z"
     },
     {
@@ -323,7 +323,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 13,
+      featured_order: 3,
       created_at: "2026-03-10T14:00:00Z"
     },
     {
@@ -345,7 +345,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 14,
+      featured_order: 4,
       created_at: "2026-03-10T13:55:00Z"
     },
     {
@@ -367,7 +367,7 @@
       ],
       image_path: null,
       active: true,
-      featured_order: 15,
+      featured_order: 2,
       created_at: "2026-03-10T13:50:00Z"
     },
     {
@@ -379,18 +379,18 @@
       category_id: "cat-decoracion",
       category_name: "Decoración",
       badge: "Multicapa",
-      image_url: ".agents/materiales/Joker capas/joker_capas_01.jpeg",
+      image_url: ".agents/materiales/Joker capas/joker_capas_01.jpeg?v=20261224-3",
       gallery: [
-        ".agents/materiales/Joker capas/joker_capas_01.jpeg",
-        ".agents/materiales/Joker capas/joker_capas_02.jpeg",
-        ".agents/materiales/Joker capas/joker_capas_03.jpeg",
-        ".agents/materiales/Joker capas/joker_capas_04.jpeg",
-        ".agents/materiales/Joker capas/joker_capas_05.jpeg",
-        ".agents/materiales/Joker capas/joker_capas_06.jpeg"
+        ".agents/materiales/Joker capas/joker_capas_01.jpeg?v=20261224-3",
+        ".agents/materiales/Joker capas/joker_capas_05.jpeg?v=20261224-3",
+        ".agents/materiales/Joker capas/joker_capas_02.jpeg?v=20261224-3",
+        ".agents/materiales/Joker capas/joker_capas_03.jpeg?v=20261224-3",
+        ".agents/materiales/Joker capas/joker_capas_04.jpeg?v=20261224-3",
+        ".agents/materiales/Joker capas/joker_capas_06.jpeg?v=20261224-3"
       ],
       image_path: null,
       active: true,
-      featured_order: 16,
+      featured_order: 1,
       created_at: "2026-03-10T13:45:00Z"
     },
     {
