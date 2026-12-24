@@ -33,6 +33,7 @@
   const DEFAULT_CATEGORIES = [
     { id: "cat-figuras", name: "Figuras", slug: "figuras", created_at: "2026-03-01T12:00:00Z" },
     { id: "cat-clickers", name: "Clickers", slug: "clickers", created_at: "2026-03-01T12:01:00Z" },
+    { id: "cat-sensoriales", name: "Sensoriales", slug: "sensoriales", created_at: "2026-03-01T12:01:30Z" },
     { id: "cat-llaveros", name: "Llaveros", slug: "llaveros", created_at: "2026-03-01T12:02:00Z" },
     { id: "cat-decoracion", name: "Decoración", slug: "decoracion", created_at: "2026-03-01T12:03:00Z" },
     { id: "cat-accesorios", name: "Accesorios", slug: "accesorios", created_at: "2026-03-01T12:04:00Z" }
@@ -48,13 +49,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Destacado",
-      image_url: "assets/opt/productos/pokeball/thumb.jpg",
+      image_url: ".agents/materiales/Pokebola con base/pokebola_con_base_02.jpg",
       gallery: [
-        "assets/opt/productos/pokeball/1.jpg",
-        "assets/opt/productos/pokeball/2.jpg",
-        "assets/opt/productos/pokeball/3.jpg",
-        "assets/opt/productos/pokeball/4.jpg",
-        "assets/opt/productos/pokeball/5.jpg"
+        ".agents/materiales/Pokebola con base/pokebola_con_base_02.jpg",
+        ".agents/materiales/Pokebola con base/pokebola_con_base_01.jpg",
+        ".agents/materiales/Pokebola con base/pokebola_con_base_03.jpg",
+        ".agents/materiales/Pokebola con base/pokebola_con_base_04.jpg",
+        ".agents/materiales/Pokebola con base/pokebola_con_base_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -70,13 +71,13 @@
       category_id: "cat-clickers",
       category_name: "Clickers",
       badge: "Click táctil",
-      image_url: "assets/opt/productos/grogu-clicker/thumb.jpg",
+      image_url: ".agents/materiales/Clicker Grogu/clicker_grogu_01.jpg",
       gallery: [
-        "assets/opt/productos/grogu-clicker/1.jpg",
-        "assets/opt/productos/grogu-clicker/2.jpg",
-        "assets/opt/productos/grogu-clicker/3.jpg",
-        "assets/opt/productos/grogu-clicker/4.jpg",
-        "assets/opt/productos/grogu-clicker/5.jpg"
+        ".agents/materiales/Clicker Grogu/clicker_grogu_01.jpg",
+        ".agents/materiales/Clicker Grogu/clicker_grogu_02.jpg",
+        ".agents/materiales/Clicker Grogu/clicker_grogu_03.jpg",
+        ".agents/materiales/Clicker Grogu/clicker_grogu_04.jpg",
+        ".agents/materiales/Clicker Grogu/clicker_grogu_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -92,13 +93,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Articulado",
-      image_url: "assets/opt/productos/dragon-articulado/thumb.jpg",
+      image_url: ".agents/materiales/Dragon articulado/dragon_articulado_01.jpg",
       gallery: [
-        "assets/opt/productos/dragon-articulado/1.jpg",
-        "assets/opt/productos/dragon-articulado/2.jpg",
-        "assets/opt/productos/dragon-articulado/3.jpg",
-        "assets/opt/productos/dragon-articulado/4.jpg",
-        "assets/opt/productos/dragon-articulado/5.jpg"
+        ".agents/materiales/Dragon articulado/dragon_articulado_01.jpg",
+        ".agents/materiales/Dragon articulado/dragon_articulado_02.jpg",
+        ".agents/materiales/Dragon articulado/dragon_articulado_03.jpg",
+        ".agents/materiales/Dragon articulado/dragon_articulado_04.jpg",
+        ".agents/materiales/Dragon articulado/dragon_articulado_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -114,13 +115,13 @@
       category_id: "cat-decoracion",
       category_name: "Decoración",
       badge: "Anime",
-      image_url: "assets/opt/productos/luffy-pared/thumb.jpg",
+      image_url: ".agents/materiales/Cuadro silueta Luffy/cuadro_silueta_luffy_01.jpg",
       gallery: [
-        "assets/opt/productos/luffy-pared/1.jpg",
-        "assets/opt/productos/luffy-pared/2.jpg",
-        "assets/opt/productos/luffy-pared/3.jpg",
-        "assets/opt/productos/luffy-pared/4.jpg",
-        "assets/opt/productos/luffy-pared/5.jpg"
+        ".agents/materiales/Cuadro silueta Luffy/cuadro_silueta_luffy_01.jpg",
+        ".agents/materiales/Cuadro silueta Luffy/cuadro_silueta_luffy_02.jpg",
+        ".agents/materiales/Cuadro silueta Luffy/cuadro_silueta_luffy_03.jpg",
+        ".agents/materiales/Cuadro silueta Luffy/cuadro_silueta_luffy_04.jpg",
+        ".agents/materiales/Cuadro silueta Luffy/cuadro_silueta_luffy_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -136,13 +137,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Efecto tejido",
-      image_url: "assets/opt/productos/oso-polar/thumb.jpg",
+      image_url: ".agents/materiales/Osito estilo tejido/osito_estilo_amigurumi_01.jpg",
       gallery: [
-        "assets/opt/productos/oso-polar/1.jpg",
-        "assets/opt/productos/oso-polar/2.jpg",
-        "assets/opt/productos/oso-polar/3.jpg",
-        "assets/opt/productos/oso-polar/4.jpg",
-        "assets/opt/productos/oso-polar/5.jpg"
+        ".agents/materiales/Osito estilo tejido/osito_estilo_amigurumi_01.jpg",
+        ".agents/materiales/Osito estilo tejido/osito_estilo_amigurumi_02.jpg",
+        ".agents/materiales/Osito estilo tejido/osito_estilo_amigurumi_03.jpg",
+        ".agents/materiales/Osito estilo tejido/osito_estilo_amigurumi_04.jpg",
+        ".agents/materiales/Osito estilo tejido/osito_estilo_amigurumi_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -158,13 +159,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Multicolor",
-      image_url: "assets/opt/productos/ajolote/thumb.jpg",
+      image_url: ".agents/materiales/Ajolote con corazon/ajolote_con_corazon_01.jpg",
       gallery: [
-        "assets/opt/productos/ajolote/1.jpg",
-        "assets/opt/productos/ajolote/2.jpg",
-        "assets/opt/productos/ajolote/3.jpg",
-        "assets/opt/productos/ajolote/4.jpg",
-        "assets/opt/productos/ajolote/5.jpg"
+        ".agents/materiales/Ajolote con corazon/ajolote_con_corazon_01.jpg",
+        ".agents/materiales/Ajolote con corazon/ajolote_con_corazon_02.jpg",
+        ".agents/materiales/Ajolote con corazon/ajolote_con_corazon_03.jpg",
+        ".agents/materiales/Ajolote con corazon/ajolote_con_corazon_04.jpg",
+        ".agents/materiales/Ajolote con corazon/ajolote_con_corazon_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -180,13 +181,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Efecto tejido",
-      image_url: "assets/opt/productos/conejo/thumb.jpg",
+      image_url: ".agents/materiales/Conejito estilo amigurumi/conejito_estilo_amigurumi_01.jpg",
       gallery: [
-        "assets/opt/productos/conejo/1.jpg",
-        "assets/opt/productos/conejo/2.jpg",
-        "assets/opt/productos/conejo/3.jpg",
-        "assets/opt/productos/conejo/4.jpg",
-        "assets/opt/productos/conejo/5.jpg"
+        ".agents/materiales/Conejito estilo amigurumi/conejito_estilo_amigurumi_01.jpg",
+        ".agents/materiales/Conejito estilo amigurumi/conejito_estilo_amigurumi_02.jpg",
+        ".agents/materiales/Conejito estilo amigurumi/conejito_estilo_amigurumi_03.jpg",
+        ".agents/materiales/Conejito estilo amigurumi/conejito_estilo_amigurumi_04.jpg",
+        ".agents/materiales/Conejito estilo amigurumi/conejito_estilo_amigurumi_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -202,13 +203,13 @@
       category_id: "cat-clickers",
       category_name: "Clickers",
       badge: "Llavero clicker",
-      image_url: "assets/opt/productos/hongo-clicker/thumb.jpg",
+      image_url: ".agents/materiales/Llavero de honguito/llavero_de_honguito_01.jpg",
       gallery: [
-        "assets/opt/productos/hongo-clicker/1.jpg",
-        "assets/opt/productos/hongo-clicker/2.jpg",
-        "assets/opt/productos/hongo-clicker/3.jpg",
-        "assets/opt/productos/hongo-clicker/4.jpg",
-        "assets/opt/productos/hongo-clicker/5.jpg"
+        ".agents/materiales/Llavero de honguito/llavero_de_honguito_01.jpg",
+        ".agents/materiales/Llavero de honguito/llavero_de_honguito_02.jpg",
+        ".agents/materiales/Llavero de honguito/llavero_de_honguito_03.jpg",
+        ".agents/materiales/Llavero de honguito/llavero_de_honguito_04.jpg",
+        ".agents/materiales/Llavero de honguito/llavero_de_honguito_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -224,12 +225,13 @@
       category_id: "cat-accesorios",
       category_name: "Accesorios",
       badge: "Setup gamer",
-      image_url: "assets/opt/productos/tecla-gengar/thumb.jpg",
+      image_url: ".agents/materiales/Keycap Gengar/keycap_gengar_01.jpg",
       gallery: [
-        "assets/opt/productos/tecla-gengar/1.jpg",
-        "assets/opt/productos/tecla-gengar/2.jpg",
-        "assets/opt/productos/tecla-gengar/3.jpg",
-        "assets/opt/productos/tecla-gengar/4.jpg"
+        ".agents/materiales/Keycap Gengar/keycap_gengar_01.jpg",
+        ".agents/materiales/Keycap Gengar/keycap_gengar_02.jpg",
+        ".agents/materiales/Keycap Gengar/keycap_gengar_03.jpg",
+        ".agents/materiales/Keycap Gengar/keycap_gengar_04.jpg",
+        ".agents/materiales/Keycap Gengar/keycap_gengar_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -245,13 +247,13 @@
       category_id: "cat-clickers",
       category_name: "Clickers",
       badge: "Click táctil",
-      image_url: "assets/opt/productos/cactus-clicker/thumb.jpg",
+      image_url: ".agents/materiales/Mini cactus con materita/mini_cactus_con_materita_01.jpg",
       gallery: [
-        "assets/opt/productos/cactus-clicker/1.jpg",
-        "assets/opt/productos/cactus-clicker/2.jpg",
-        "assets/opt/productos/cactus-clicker/3.jpg",
-        "assets/opt/productos/cactus-clicker/4.jpg",
-        "assets/opt/productos/cactus-clicker/5.jpg"
+        ".agents/materiales/Mini cactus con materita/mini_cactus_con_materita_01.jpg",
+        ".agents/materiales/Mini cactus con materita/mini_cactus_con_materita_02.jpg",
+        ".agents/materiales/Mini cactus con materita/mini_cactus_con_materita_03.jpg",
+        ".agents/materiales/Mini cactus con materita/mini_cactus_con_materita_04.jpg",
+        ".agents/materiales/Mini cactus con materita/mini_cactus_con_materita_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -267,13 +269,13 @@
       category_id: "cat-llaveros",
       category_name: "Llaveros",
       badge: "Regalo",
-      image_url: "assets/opt/productos/llavero-i-love-you/thumb.jpg",
+      image_url: ".agents/materiales/Llavero I Love You/llavero_i_love_you_01.jpg",
       gallery: [
-        "assets/opt/productos/llavero-i-love-you/1.jpg",
-        "assets/opt/productos/llavero-i-love-you/2.jpg",
-        "assets/opt/productos/llavero-i-love-you/3.jpg",
-        "assets/opt/productos/llavero-i-love-you/4.jpg",
-        "assets/opt/productos/llavero-i-love-you/5.jpg"
+        ".agents/materiales/Llavero I Love You/llavero_i_love_you_01.jpg",
+        ".agents/materiales/Llavero I Love You/llavero_i_love_you_02.jpg",
+        ".agents/materiales/Llavero I Love You/llavero_i_love_you_03.jpg",
+        ".agents/materiales/Llavero I Love You/llavero_i_love_you_04.jpg",
+        ".agents/materiales/Llavero I Love You/llavero_i_love_you_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -289,12 +291,13 @@
       category_id: "cat-figuras",
       category_name: "Figuras",
       badge: "Multicolor",
-      image_url: "assets/opt/productos/eevee/thumb.jpg",
+      image_url: ".agents/materiales/Figura Eevee/figura_eevee_01.jpg",
       gallery: [
-        "assets/opt/productos/eevee/1.jpg",
-        "assets/opt/productos/eevee/2.jpg",
-        "assets/opt/productos/eevee/3.jpg",
-        "assets/opt/productos/eevee/4.jpg"
+        ".agents/materiales/Figura Eevee/figura_eevee_01.jpg",
+        ".agents/materiales/Figura Eevee/figura_eevee_02.jpg",
+        ".agents/materiales/Figura Eevee/figura_eevee_03.jpg",
+        ".agents/materiales/Figura Eevee/figura_eevee_04.jpg",
+        ".agents/materiales/Figura Eevee/figura_eevee_05.jpg"
       ],
       image_path: null,
       active: true,
@@ -310,18 +313,216 @@
       category_id: "cat-llaveros",
       category_name: "Llaveros",
       badge: "Efecto tejido",
-      image_url: "assets/opt/productos/cerdito/thumb.jpg",
+      image_url: ".agents/materiales/Llavero de cerdito amigurumi/llavero_de_cerdito_amigurumi_01.jpg",
       gallery: [
-        "assets/opt/productos/cerdito/1.jpg",
-        "assets/opt/productos/cerdito/2.jpg",
-        "assets/opt/productos/cerdito/3.jpg",
-        "assets/opt/productos/cerdito/4.jpg",
-        "assets/opt/productos/cerdito/5.jpg"
+        ".agents/materiales/Llavero de cerdito amigurumi/llavero_de_cerdito_amigurumi_01.jpg",
+        ".agents/materiales/Llavero de cerdito amigurumi/llavero_de_cerdito_amigurumi_02.jpg",
+        ".agents/materiales/Llavero de cerdito amigurumi/llavero_de_cerdito_amigurumi_03.jpg",
+        ".agents/materiales/Llavero de cerdito amigurumi/llavero_de_cerdito_amigurumi_04.jpg",
+        ".agents/materiales/Llavero de cerdito amigurumi/llavero_de_cerdito_amigurumi_05.jpg"
       ],
       image_path: null,
       active: true,
       featured_order: 13,
       created_at: "2026-03-10T14:00:00Z"
+    },
+    {
+      id: "prod-zoro-minifunko",
+      name: "MiniFunko Roronoa Zoro Multicolor",
+      description:
+        "Figura coleccionable estilo MiniFunko de Roronoa Zoro (One Piece) con sus tres katanas y base negra de exhibición, impresa en 3D multicolor en PLA. Ideal para repisas, escritorios y fans del anime.",
+      price_cop: null,
+      category_id: "cat-figuras",
+      category_name: "Figuras",
+      badge: "Anime",
+      image_url: ".agents/materiales/MiniFunko Roronoa Zoro/figura_roronoa_zoro_01.jpg",
+      gallery: [
+        ".agents/materiales/MiniFunko Roronoa Zoro/figura_roronoa_zoro_01.jpg",
+        ".agents/materiales/MiniFunko Roronoa Zoro/figura_roronoa_zoro_02.jpg",
+        ".agents/materiales/MiniFunko Roronoa Zoro/figura_roronoa_zoro_03.jpg",
+        ".agents/materiales/MiniFunko Roronoa Zoro/figura_roronoa_zoro_04.jpg",
+        ".agents/materiales/MiniFunko Roronoa Zoro/figura_roronoa_zoro_05.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 14,
+      created_at: "2026-03-10T13:55:00Z"
+    },
+    {
+      id: "prod-cuadro-one-piece",
+      name: "Cuadro 3D One Piece en Relieve",
+      description:
+        "Cuadro decorativo 3D en relieve multicolor con calavera pirata y tipografía de One Piece en tonos rojo, amarillo y negro texturizado. Liviano y listo para colgar en habitación o setup.",
+      price_cop: null,
+      category_id: "cat-decoracion",
+      category_name: "Decoración",
+      badge: "Cuadro 3D",
+      image_url: ".agents/materiales/Cuadro One Piece/cuadro_one_piece_01.jpg",
+      gallery: [
+        ".agents/materiales/Cuadro One Piece/cuadro_one_piece_01.jpg",
+        ".agents/materiales/Cuadro One Piece/cuadro_one_piece_02.jpg",
+        ".agents/materiales/Cuadro One Piece/cuadro_one_piece_03.jpg",
+        ".agents/materiales/Cuadro One Piece/cuadro_one_piece_04.jpg",
+        ".agents/materiales/Cuadro One Piece/cuadro_one_piece_05.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 15,
+      created_at: "2026-03-10T13:50:00Z"
+    },
+    {
+      id: "prod-joker-capas",
+      name: "Cuadro 3D Joker en Capas",
+      description:
+        "Cuadro multicapa en relieve 3D del Joker impreso en varios colores (azul, amarillo, verde, blanco, rojo y morado) con efecto de profundidad. Personalizable en tamaño y combinación de colores.",
+      price_cop: null,
+      category_id: "cat-decoracion",
+      category_name: "Decoración",
+      badge: "Multicapa",
+      image_url: ".agents/materiales/Joker capas/joker_capas_01.jpeg",
+      gallery: [
+        ".agents/materiales/Joker capas/joker_capas_01.jpeg",
+        ".agents/materiales/Joker capas/joker_capas_02.jpeg",
+        ".agents/materiales/Joker capas/joker_capas_03.jpeg",
+        ".agents/materiales/Joker capas/joker_capas_04.jpeg",
+        ".agents/materiales/Joker capas/joker_capas_05.jpeg",
+        ".agents/materiales/Joker capas/joker_capas_06.jpeg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 16,
+      created_at: "2026-03-10T13:45:00Z"
+    },
+    {
+      id: "prod-cuadros-circulares-anime",
+      name: "Cuadros Circulares de Anime",
+      description:
+        "Colección de cuadros circulares en silueta 3D de personajes icónicos de anime (Dragon Ball, One Piece y más). Livianos, fáciles de instalar en pared y disponibles en varios tamaños.",
+      price_cop: null,
+      category_id: "cat-decoracion",
+      category_name: "Decoración",
+      badge: "Decoración",
+      image_url: ".agents/materiales/Cuadros circulares de anime/cuadros_circulares_de_anime_01.jpg",
+      gallery: [
+        ".agents/materiales/Cuadros circulares de anime/cuadros_circulares_de_anime_01.jpg",
+        ".agents/materiales/Cuadros circulares de anime/cuadros_circulares_de_anime_02.jpg",
+        ".agents/materiales/Cuadros circulares de anime/cuadros_circulares_de_anime_03.jpg",
+        ".agents/materiales/Cuadros circulares de anime/cuadros_circulares_de_anime_04.jpg",
+        ".agents/materiales/Cuadros circulares de anime/cuadros_circulares_de_anime_05.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 17,
+      created_at: "2026-03-10T13:40:00Z"
+    },
+    {
+      id: "prod-silueta-leon",
+      name: "Silueta Geométrica de León para Pared",
+      description:
+        "Decoración geométrica de león impresa en 3D con líneas limpias de alto contraste. Ultraliviana para fijar con cinta doble faz en sala, estudio o habitación; disponible en el color que elijas.",
+      price_cop: null,
+      category_id: "cat-decoracion",
+      category_name: "Decoración",
+      badge: "Geométrico",
+      image_url: ".agents/materiales/Silueta geometrica de leon/silueta_geometrica_de_leon_01.jpg",
+      gallery: [
+        ".agents/materiales/Silueta geometrica de leon/silueta_geometrica_de_leon_01.jpg",
+        ".agents/materiales/Silueta geometrica de leon/silueta_geometrica_de_leon_02.jpg",
+        ".agents/materiales/Silueta geometrica de leon/silueta_geometrica_de_leon_03.jpg",
+        ".agents/materiales/Silueta geometrica de leon/silueta_geometrica_de_leon_04.jpg",
+        ".agents/materiales/Silueta geometrica de leon/silueta_geometrica_de_leon_05.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 18,
+      created_at: "2026-03-10T13:35:00Z"
+    },
+    {
+      id: "prod-cubo-infinito",
+      name: "Cubo Infinito Sensorial 3D",
+      description:
+        "Cubo infinito articulado impreso de una sola pieza con textura geométrica antideslizante. Se pliega y despliega sin parar para relajar las manos mientras estudias o trabajas.",
+      price_cop: null,
+      category_id: "cat-sensoriales",
+      category_name: "Sensoriales",
+      badge: "Antiestrés",
+      image_url: ".agents/materiales/Cubo infinito/cubo_infinito_01.jpg",
+      gallery: [
+        ".agents/materiales/Cubo infinito/cubo_infinito_01.jpg",
+        ".agents/materiales/Cubo infinito/cubo_infinito_02.jpg",
+        ".agents/materiales/Cubo infinito/cubo_infinito_03.jpg",
+        ".agents/materiales/Cubo infinito/cubo_infinito_04.jpg",
+        ".agents/materiales/Cubo infinito/cubo_infinito_05.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 19,
+      created_at: "2026-03-10T13:30:00Z"
+    },
+    {
+      id: "prod-esfera-sensorial",
+      name: "Mini Esfera Sensorial Articulada",
+      description:
+        "Esfera antiestrés con relieve táctil y mecanismo desplegable impreso en 3D. Ideal como juguete sensorial portátil para aliviar tensión y mantener las manos ocupadas.",
+      price_cop: null,
+      category_id: "cat-sensoriales",
+      category_name: "Sensoriales",
+      badge: "Sensorial",
+      image_url: ".agents/materiales/Mini esfera sensorial/mini_esfera_sensorial_01.jpg",
+      gallery: [
+        ".agents/materiales/Mini esfera sensorial/mini_esfera_sensorial_01.jpg",
+        ".agents/materiales/Mini esfera sensorial/mini_esfera_sensorial_02.jpg",
+        ".agents/materiales/Mini esfera sensorial/mini_esfera_sensorial_03.jpg",
+        ".agents/materiales/Mini esfera sensorial/mini_esfera_sensorial_04.jpg",
+        ".agents/materiales/Mini esfera sensorial/mini_esfera_sensorial_05.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 20,
+      created_at: "2026-03-10T13:25:00Z"
+    },
+    {
+      id: "prod-mariposa-voladora",
+      name: "Mariposa Voladora Mecánica 3D",
+      description:
+        "Mariposa bicolor impresa en 3D con mecanismo de cuerda elástica que sale volando al soltarla o abrirla dentro de una tarjeta o caja sorpresa. Personalizable en tus colores favoritos.",
+      price_cop: null,
+      category_id: "cat-sensoriales",
+      category_name: "Sensoriales",
+      badge: "Interactiva",
+      image_url: ".agents/materiales/Mariposa voladora/mariposa_voladora_01.jpg",
+      gallery: [
+        ".agents/materiales/Mariposa voladora/mariposa_voladora_01.jpg",
+        ".agents/materiales/Mariposa voladora/mariposa_voladora_02.jpg",
+        ".agents/materiales/Mariposa voladora/mariposa_voladora_03.jpg",
+        ".agents/materiales/Mariposa voladora/mariposa_voladora_04.jpg",
+        ".agents/materiales/Mariposa voladora/mariposa_voladora_05.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 21,
+      created_at: "2026-03-10T13:20:00Z"
+    },
+    {
+      id: "prod-iman-mascota",
+      name: "Imán Personalizado de Mascota",
+      description:
+        "Imán 3D multicolor en relieve personalizado con la carita de tu mascota y el nombre o frase de tu familia. Detalle único y duradero para la nevera o superficies metálicas.",
+      price_cop: null,
+      category_id: "cat-accesorios",
+      category_name: "Accesorios",
+      badge: "Personalizado",
+      image_url: ".agents/materiales/Iman personalizado de mascota/iman_personalizado_de_mascota_01.jpg",
+      gallery: [
+        ".agents/materiales/Iman personalizado de mascota/iman_personalizado_de_mascota_01.jpg",
+        ".agents/materiales/Iman personalizado de mascota/iman_personalizado_de_mascota_02.jpg",
+        ".agents/materiales/Iman personalizado de mascota/iman_personalizado_de_mascota_03.jpg",
+        ".agents/materiales/Iman personalizado de mascota/iman_personalizado_de_mascota_04.jpg"
+      ],
+      image_path: null,
+      active: true,
+      featured_order: 22,
+      created_at: "2026-03-10T13:15:00Z"
     }
   ];
 
@@ -361,7 +562,8 @@
   }
 
   function formatCOP(value) {
-    const num = Number(value) || 0;
+    const num = Number(value);
+    if (!num || num <= 0) return "Cotizar por WhatsApp";
     return "$" + num.toLocaleString("es-CO") + " COP";
   }
 

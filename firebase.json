@@ -12,14 +12,29 @@
         ".git/**",
         ".firebase/**",
         "README.md",
+        "README_AGENT.md",
+        "AGENTS.md",
+        ".agents/skills/**",
+        ".agents/rules/**",
+        ".agents/materiales/**/*.mp4",
+        ".agents/materiales/**/*.mov",
+        ".agents/materiales/**/*.mkv",
+        ".agents/materiales/**/*.webm",
+        ".agents/materiales/**/*.md",
+        ".codex/**",
+        "_archive/**",
+        "mascota/**",
+        "modelos_3d/**",
+        "skills-lock.json",
         "supabase_schema.sql",
         "admin.html",
         "css/admin.css",
         "js/admin.js",
         "productos/**",
+        "studio/**",
         "assets/logo.jpeg",
         "assets/mascota.jpeg",
-        "**/.*",
+        "**/*.@(exe|cmd|bat|sh|ps1|py|dll|msi)",
         "**/node_modules/**"
       ],
       "redirects": [
@@ -45,11 +60,29 @@
           ]
         },
         {
-          "source": "**/*.@(css|js)",
+          "source": ".agents/materiales/**",
           "headers": [
             {
               "key": "Cache-Control",
-              "value": "public, max-age=3600"
+              "value": "public, max-age=2592000"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(css|js|webmanifest)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=0, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
             }
           ]
         },
@@ -58,7 +91,7 @@
           "headers": [
             {
               "key": "Cache-Control",
-              "value": "no-cache"
+              "value": "no-cache, no-store, must-revalidate"
             }
           ]
         }
@@ -76,6 +109,9 @@
         ".git/**",
         ".firebase/**",
         "README.md",
+        "README_AGENT.md",
+        "AGENTS.md",
+        ".agents/**",
         "supabase_schema.sql",
         "index.html",
         "js/app.js",
@@ -83,6 +119,7 @@
         "sitemap.xml",
         "manifest.webmanifest",
         "productos/**",
+        "studio/**",
         "assets/logo.jpeg",
         "assets/mascota.jpeg",
         "**/.*",

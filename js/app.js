@@ -18,13 +18,23 @@
     modalIndex: 0,
     modalSelectedColors: [],
     modalSelectedSize: "estandar",
-    ideaSelectedColors: []
+    ideaSelectedColors: [],
+    lastFocusedEl: null
   };
 
   // Referencias del DOM
   const els = {
     navToggle: document.getElementById("navToggle"),
     navLinks: document.getElementById("navLinks"),
+
+    // Hero showcase
+    heroPreviewBtn: document.getElementById("heroPreviewBtn"),
+    heroMainImg: document.getElementById("heroMainImg"),
+    heroProductTitle: document.getElementById("heroProductTitle"),
+    heroProductPrice: document.getElementById("heroProductPrice"),
+    heroThumbs: document.getElementById("heroThumbs"),
+
+    // Catálogo
     catalogSearch: document.getElementById("catalogSearch"),
     catalogSort: document.getElementById("catalogSort"),
     catalogCount: document.getElementById("catalogCount"),
@@ -82,11 +92,14 @@
     toast.className = `toast ${type}`;
     toast.textContent = message;
     els.toastContainer.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.classList.add("visible");
+    });
+
     setTimeout(() => {
-      toast.style.opacity = "0";
-      toast.style.transform = "translateX(-16px)";
-      toast.style.transition = "all 0.25s ease";
-      setTimeout(() => toast.remove(), 260);
+      toast.classList.remove("visible");
+      setTimeout(() => toast.remove(), 240);
     }, 3600);
   }
 
@@ -126,29 +139,97 @@
     }
   }
 
-  // ---- Animaciones de aparición suave ----
-  function initRevealAnimations() {
-    const items = document.querySelectorAll(".reveal");
-    if (!items.length) return;
+  // ---- Showcase real del Hero ----
+  function initHeroShowcase() {
+    if (!els.heroThumbs || !els.heroMainImg || !els.heroPreviewBtn) return;
 
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("visible"));
-      return;
+    const thumbButtons = Array.from(els.heroThumbs.querySelectorAll(".hero-thumb-btn"));
+
+    thumbButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.heroSrc;
+        const name = btn.dataset.heroName || "";
+        const price = btn.dataset.heroPrice || "";
+        const prodId = btn.dataset.heroId || "";
+
+        if (src) {
+          els.heroMainImg.style.opacity = "0.55";
+          els.heroMainImg.src = src;
+          els.heroMainImg.alt = `${name} impresa en 3D multicolor por JuliFor3D`;
+          requestAnimationFrame(() => {
+            els.heroMainImg.style.opacity = "1";
+          });
+        }
+        if (els.heroProductTitle) els.heroProductTitle.textContent = name;
+        if (els.heroProductPrice) els.heroProductPrice.textContent = price;
+        els.heroPreviewBtn.dataset.productId = prodId;
+        els.heroPreviewBtn.setAttribute("aria-label", `Ver detalles de ${name}`);
+
+        thumbButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-pressed", String(isActive));
+        });
+      });
+    });
+
+    els.heroPreviewBtn.addEventListener("click", () => {
+      const prodId = els.heroPreviewBtn.dataset.productId;
+      const product =
+        state.products.find((p) => p.id === prodId) || state.products[0];
+      if (product) {
+        openProductModal(product);
+      } else {
+        const catalogSection = document.getElementById("catalogo");
+        if (catalogSection) catalogSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
+  function syncHeroWithCatalog(products) {
+    if (!Array.isArray(products) || !products.length || !els.heroThumbs) return;
+    const featured = products.slice(0, 4);
+    const first = featured[0];
+    if (!first) return;
+
+    const firstImg = DS.resolveAssetUrl(
+      (Array.isArray(first.gallery) && first.gallery[0]) || first.image_url
+    );
+    if (els.heroMainImg && firstImg) {
+      els.heroMainImg.src = firstImg;
+      els.heroMainImg.alt = `${first.name} impresa en 3D por JuliFor3D`;
+    }
+    if (els.heroProductTitle) els.heroProductTitle.textContent = first.name || "";
+    if (els.heroProductPrice) els.heroProductPrice.textContent = DS.formatCOP(first.price_cop);
+    if (els.heroPreviewBtn) {
+      els.heroPreviewBtn.dataset.productId = first.id;
+      els.heroPreviewBtn.setAttribute("aria-label", `Ver detalles de ${first.name}`);
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.06 }
-    );
+    els.heroThumbs.innerHTML = featured
+      .map((prod, idx) => {
+        const fullSrc = DS.resolveAssetUrl(
+          (Array.isArray(prod.gallery) && prod.gallery[0]) || prod.image_url
+        );
+        const thumbSrc = DS.resolveAssetUrl(prod.image_url);
+        return `
+          <button
+            type="button"
+            class="hero-thumb-btn ${idx === 0 ? "active" : ""}"
+            data-hero-src="${escapeHtml(fullSrc)}"
+            data-hero-name="${escapeHtml(prod.name)}"
+            data-hero-price="${escapeHtml(DS.formatCOP(prod.price_cop))}"
+            data-hero-id="${escapeHtml(prod.id)}"
+            aria-label="Mostrar ${escapeHtml(prod.name)}"
+            aria-pressed="${idx === 0 ? "true" : "false"}"
+          >
+            <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(prod.name)}" width="160" height="120" decoding="async" />
+          </button>
+        `;
+      })
+      .join("");
 
-    items.forEach((el) => observer.observe(el));
+    initHeroShowcase();
   }
 
   // ---- Renderizar sección de 12 colores disponibles ----
@@ -220,6 +301,9 @@
       ]);
       state.categories = categories;
       state.products = products;
+      if (DS.isLiveMode && products.length) {
+        syncHeroWithCatalog(products);
+      }
       renderCategoryFilters();
       renderCatalog();
     } catch (err) {
@@ -257,8 +341,9 @@
             type="button"
             class="filter-pill ${state.selectedCategory === cat.id ? "active" : ""}"
             data-category="${escapeHtml(cat.id)}"
+            aria-pressed="${state.selectedCategory === cat.id}"
           >
-            ${escapeHtml(cat.name)} <span style="opacity:0.75;font-weight:500;">(${cat.count})</span>
+            ${escapeHtml(cat.name)} <span class="filter-count">(${cat.count})</span>
           </button>
         `
       )
@@ -276,9 +361,17 @@
   function sortProducts(list) {
     const copy = [...list];
     if (state.sortBy === "price-asc") {
-      copy.sort((a, b) => (a.price_cop || 0) - (b.price_cop || 0));
+      copy.sort((a, b) => {
+        const pa = a.price_cop > 0 ? a.price_cop : Number.MAX_SAFE_INTEGER;
+        const pb = b.price_cop > 0 ? b.price_cop : Number.MAX_SAFE_INTEGER;
+        return pa - pb;
+      });
     } else if (state.sortBy === "price-desc") {
-      copy.sort((a, b) => (b.price_cop || 0) - (a.price_cop || 0));
+      copy.sort((a, b) => {
+        const pa = a.price_cop > 0 ? a.price_cop : -1;
+        const pb = b.price_cop > 0 ? b.price_cop : -1;
+        return pb - pa;
+      });
     } else if (state.sortBy === "name-asc") {
       copy.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "es"));
     } else {
@@ -309,7 +402,7 @@
       const total = state.products.length;
       els.catalogCount.innerHTML =
         filtered.length === total
-          ? `Mostrando <strong>${total}</strong> productos disponibles · Colores y tamaños personalizables`
+          ? `<strong>${total}</strong> productos disponibles`
           : `Mostrando <strong>${filtered.length}</strong> de ${total} productos`;
     }
 
@@ -317,7 +410,7 @@
       els.catalogGrid.innerHTML = `
         <div class="catalog-empty">
           <h3>No encontramos productos con ese filtro</h3>
-          <p>Prueba otra palabra clave, selecciona "Todos" o cuéntanos tu idea personalizada más abajo.</p>
+          <p>Prueba otra palabra clave, selecciona "Todos" o cotiza tu idea personalizada más abajo.</p>
         </div>
       `;
       return;
@@ -328,22 +421,21 @@
         const imgSrc = DS.resolveAssetUrl(prod.image_url);
         const photoCount = Array.isArray(prod.gallery) ? prod.gallery.length : 1;
         const loadingAttr = idx < 4 ? "eager" : "lazy";
-        const priorityAttr = idx < 4 ? 'fetchpriority="high"' : "";
+        const priorityAttr = idx < 2 ? 'fetchpriority="high"' : "";
 
         return `
-          <article class="neon-card product-card" tabindex="0" role="button" data-product-id="${escapeHtml(prod.id)}" aria-label="Ver detalles de ${escapeHtml(prod.name)}">
+          <article class="product-card" tabindex="0" role="button" data-product-id="${escapeHtml(prod.id)}" aria-label="Ver detalles de ${escapeHtml(prod.name)}, ${escapeHtml(DS.formatCOP(prod.price_cop))}">
             <div class="product-thumb-wrap">
               <img
                 src="${escapeHtml(imgSrc)}"
                 alt="${escapeHtml(prod.name)}"
                 class="product-thumb"
-                width="580"
-                height="435"
+                width="1440"
+                height="1440"
                 loading="${loadingAttr}"
                 decoding="async"
                 ${priorityAttr}
               />
-              <span class="product-category-badge">${escapeHtml(prod.category_name)}</span>
               ${
                 photoCount > 1
                   ? `<span class="product-photo-count" aria-label="${photoCount} fotos">
@@ -352,23 +444,30 @@
                          <circle cx="8.5" cy="10.5" r="1.5" />
                          <polyline points="21 15 16 10 5 19" />
                        </svg>
-                       ${photoCount} fotos
+                       ${photoCount}
                      </span>`
                   : ""
               }
             </div>
             <div class="product-body">
-              ${prod.badge ? `<span class="product-feature-tag">✦ ${escapeHtml(prod.badge)}</span>` : ""}
+              <span class="product-category-label">${escapeHtml(prod.category_name)}</span>
               <h3 class="product-name">${escapeHtml(prod.name)}</h3>
-              <div class="product-footer">
-                <span class="product-price">${escapeHtml(DS.formatCOP(prod.price_cop))}</span>
-                <span class="product-more">Ver fotos →</span>
-              </div>
+              <span class="product-price">${escapeHtml(DS.formatCOP(prod.price_cop))}</span>
             </div>
           </article>
         `;
       })
       .join("");
+
+    els.catalogGrid.querySelectorAll(".product-thumb").forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        img.classList.add("is-loaded");
+      } else {
+        const markLoaded = () => img.classList.add("is-loaded");
+        img.addEventListener("load", markLoaded, { once: true });
+        img.addEventListener("error", markLoaded, { once: true });
+      }
+    });
 
     els.catalogGrid.querySelectorAll(".product-card").forEach((card) => {
       const open = () => {
@@ -391,7 +490,11 @@
     if (!product) return;
 
     const priceText = DS.formatCOP(product.price_cop);
-    const parts = [`Hola JuliFor3D! Me interesa pedir "${product.name}" (${priceText}).`];
+    const introLine =
+      product.price_cop > 0
+        ? `Hola JuliFor3D! Me interesa pedir "${product.name}" (${priceText}).`
+        : `Hola JuliFor3D! Me interesa cotizar "${product.name}".`;
+    const parts = [introLine];
 
     if (state.modalSelectedColors.length > 0) {
       parts.push(`Colores elegidos: ${state.modalSelectedColors.join(", ")}.`);
@@ -457,7 +560,7 @@
     state.modalIndex = ((index % total) + total) % total;
     const currentUrl = state.modalGallery[state.modalIndex];
 
-    els.modalProductImg.style.opacity = "0.4";
+    els.modalProductImg.style.opacity = "0.5";
     els.modalProductImg.src = currentUrl;
     requestAnimationFrame(() => {
       els.modalProductImg.style.opacity = "1";
@@ -504,7 +607,7 @@
     els.modalProductTitle.textContent = product.name || "";
     els.modalProductPrice.textContent = priceText;
     els.modalProductDesc.textContent =
-      product.description || "Producto fabricado con impresión 3D de alta precisión en Bogotá.";
+      product.description || "Producto fabricado con impresión 3D multicolor en Bogotá.";
 
     const hasMultiple = state.modalGallery.length > 1;
     els.galleryPrevBtn.classList.toggle("hidden", !hasMultiple);
@@ -522,7 +625,7 @@
               data-thumb-index="${idx}"
               aria-label="Ver foto ${idx + 1} de ${escapeHtml(product.name)}"
             >
-              <img src="${escapeHtml(url)}" alt="Miniatura ${idx + 1}" loading="lazy" decoding="async" />
+              <img src="${escapeHtml(url)}" alt="Miniatura ${idx + 1}" width="56" height="56" loading="lazy" decoding="async" />
             </button>
           `
         )
@@ -534,13 +637,11 @@
         });
       });
 
-      // Precargar el resto de ángulos en segundo plano para cambio instantáneo
       preloadGalleryImages(state.modalGallery.slice(1));
     } else {
       els.modalThumbs.innerHTML = "";
     }
 
-    // Reset botones de tamaño
     if (els.modalSizeOptions) {
       els.modalSizeOptions.querySelectorAll(".size-pill").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.size === "estandar");
@@ -551,6 +652,7 @@
     renderModalColorChips();
     updateModalWhatsAppLink();
 
+    state.lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     els.productModal.classList.add("open");
     els.productModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -563,6 +665,10 @@
     els.productModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     state.activeModalProduct = null;
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
+      state.lastFocusedEl.focus();
+      state.lastFocusedEl = null;
+    }
   }
 
   function initModal() {
@@ -590,14 +696,16 @@
       });
     }
 
-    // Soporte swipe táctil en celular para cambiar de foto
+    // Soporte swipe táctil con velocidad (Emil Kowalski momentum threshold)
     let touchStartX = 0;
+    let touchStartTime = 0;
     const stage = els.modalProductImg.parentElement;
     if (stage) {
       stage.addEventListener(
         "touchstart",
         (e) => {
           touchStartX = e.changedTouches[0].clientX;
+          touchStartTime = Date.now();
         },
         { passive: true }
       );
@@ -606,7 +714,9 @@
         (e) => {
           if (state.modalGallery.length <= 1) return;
           const dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 40) {
+          const dt = Math.max(1, Date.now() - touchStartTime);
+          const velocity = Math.abs(dx) / dt;
+          if (Math.abs(dx) >= 40 || (Math.abs(dx) >= 18 && velocity > 0.11)) {
             renderModalGallerySlide(state.modalIndex + (dx < 0 ? 1 : -1));
           }
         },
@@ -720,14 +830,14 @@
 
       if (!client_name || !contact || !description) {
         showFormFeedback(
-          "Por favor completa los campos obligatorios: <strong>Nombre</strong>, <strong>WhatsApp o correo</strong> y <strong>Descripción de la idea</strong>.",
+          "Completa los campos obligatorios: <strong>Nombre</strong>, <strong>WhatsApp o correo</strong> y <strong>Descripción de la idea</strong>.",
           "error"
         );
         return;
       }
 
       els.ideaSubmitBtn.disabled = true;
-      els.ideaSubmitBtn.textContent = "Preparando tu solicitud...";
+      els.ideaSubmitBtn.textContent = "Preparando solicitud...";
 
       try {
         const result = await DS.submitIdea(
@@ -743,7 +853,7 @@
         );
 
         const waLines = [
-          "Hola JuliFor3D! Quiero cotizar esta idea 3D:",
+          "Hola JuliFor3D! Quiero cotizar esta idea 3D en Bogotá:",
           `• Nombre: ${client_name}`,
           `• Contacto: ${contact}`,
           `• Idea: ${description}`,
@@ -756,20 +866,20 @@
         const waLink = DS.buildWhatsAppUrl(waLines.join("\n"));
 
         const headline = result.live
-          ? `<strong>¡Recibimos tu idea, ${escapeHtml(client_name)}!</strong> Pronto te contactaremos para cotizar tu proyecto.`
-          : `<strong>¡Tu solicitud está lista, ${escapeHtml(client_name)}!</strong> Haz clic abajo para enviárnosla directamente por WhatsApp y recibir tu cotización rápida${fileName ? " (recuerda adjuntar tu archivo en el chat)" : ""}.`;
+          ? `<strong>Recibimos tu idea, ${escapeHtml(client_name)}.</strong> Pronto te contactaremos para cotizar tu proyecto.`
+          : `<strong>Tu solicitud está lista, ${escapeHtml(client_name)}.</strong> Toca abajo para enviarla por WhatsApp y recibir tu cotización${fileName ? " (recuerda adjuntar tu archivo en el chat)" : ""}.`;
 
         showFormFeedback(
           `${headline}
            <div style="margin-top:12px;">
              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
-               ${result.live ? "Adelantar charla por WhatsApp" : "Enviar solicitud por WhatsApp"}
+               ${result.live ? "Seguir por WhatsApp" : "Enviar solicitud por WhatsApp"}
              </a>
            </div>`,
           "success"
         );
 
-        showToast("¡Solicitud lista para cotizar!", "success");
+        showToast("Solicitud lista para cotizar", "success");
         els.ideaForm.reset();
         state.ideaSelectedColors = [];
         renderIdeaColorChips();
@@ -782,7 +892,7 @@
         );
       } finally {
         els.ideaSubmitBtn.disabled = false;
-        els.ideaSubmitBtn.textContent = "Enviar mi idea para cotizar";
+        els.ideaSubmitBtn.textContent = "Enviar idea para cotizar";
       }
     });
   }
@@ -790,7 +900,7 @@
   // ---- Inicialización ----
   function init() {
     initNavbar();
-    initRevealAnimations();
+    initHeroShowcase();
     renderColorsShowcase();
     renderIdeaColorChips();
     initModal();
